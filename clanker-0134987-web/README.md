@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/icon.svg" width="72" height="72" alt="clanker-0134987 logo"></p>
+
 # clanker-0134987-web
 
 Web app for **clanker-0134987**: Uniswap v4 pools and ERC-4337 smart wallets authorized by **ML-DSA-44**

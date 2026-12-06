@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/icon.svg" width="72" height="72" alt="clanker-0134987 logo"></p>
+
 # clanker-0134987 — QuantumGuard
 
 **A Uniswap v4 hook whose dynamic LP fee can only be changed with a post-quantum (ML-DSA-44, NIST FIPS 204) signature, verified entirely on-chain.**

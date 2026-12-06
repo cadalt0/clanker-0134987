@@ -31,9 +31,11 @@ const LINKS = [
 function Logo() {
   return (
     <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="clanker-0134987 home">
-      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden>
-        <rect x="1" y="1" width="20" height="20" rx="6" fill="none" stroke="#e8e8ec" strokeWidth="1.6" />
-        <path d="M7 7h8M7 11h5M7 15h8" stroke="#e8e8ec" strokeWidth="1.6" strokeLinecap="round" />
+      <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden>
+        <rect x="4" y="4" width="56" height="56" rx="14" fill="none" stroke="#e8e8ec" strokeWidth="5" />
+        <path d="M18 17 C19 35 29 45 46 46" fill="none" stroke="#e8e8ec" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="26.5" cy="38" r="9" fill="#09090b" />
+        <circle cx="26.5" cy="38" r="6.5" fill="#5b8def" />
       </svg>
       <span className="whitespace-nowrap font-mono text-[13.5px] font-medium tracking-tight">clanker-0134987</span>
     </Link>
