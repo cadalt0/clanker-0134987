@@ -1,0 +1,698 @@
+{
+  "schemaVersion": 1,
+  "description": "Source of truth for the ERC-4337 ML-DSA-44 wallet + QuantumSwapGuard deployment on Base Sepolia. Future scripts MUST reuse these addresses, not redeploy.",
+  "generatedAt": "2026-12-06T11:05:00Z",
+  "network": {
+    "name": "Base Sepolia",
+    "chainId": 84532,
+    "explorer": "https://sepolia.basescan.org",
+    "blockscout": "https://base-sepolia.blockscout.com"
+  },
+  "deployer": "0xb585f8e096e17dFB1f0B20FA0F9eC9Da4b2646A3",
+  "feeUpdateSubmitter": "0x560705380a176509DD5B10C355e52F6Cc6Be9e02",
+  "original_QuantumGuard_deployment": {
+    "note": "UNCHANGED and reused read-only; its own registry is deployments/base-sepolia.json",
+    "chainId": 84532,
+    "currency0": "0x20A4Fe60D021107A665a642a206A0be49DBF1Bc9",
+    "currency1": "0xEb3888eFa2FA05e59D28cBf083f283e7998ecef9",
+    "deployer": "0xb585f8e096e17dFB1f0B20FA0F9eC9Da4b2646A3",
+    "hook": "0xEd6bD3AafBB85aa90DEa350d1fc85fAc9A56e000",
+    "hookSalt": "0x0000000000000000000000000000000000000000000000000000000000001b59",
+    "keccakHelper": "0x6425644F57a329655565E9075A08D5a01f4e3aF6",
+    "minUpdateInterval": 60,
+    "mldsaVerifier": "0x764AF6ca85AC3A5e9E1e0C07FA1236c0f2D7aeb1",
+    "mldsaVerifierCodehash": "0xc367de3ee5120627e15c3cd545926047c339832de9a96a003576ecf4427952e3",
+    "pkBlob": "0x6f2A77092647a7430D044c64aAe51BFD8648C48c",
+    "pkBlobCodehash": "0xc93e13066be88df713d6fb4b3375043c216d4545cabbabbca2b73007cbb3d2c4",
+    "poolId": "0x007c432283b8798296b77d5a1c16ed2ac9e7403640a18ca7c463abc51df6b416",
+    "poolManager": "0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408",
+    "poolModifyLiquidityTest": "0x37429cD17Cb1454C34E7F50b09725202Fd533039",
+    "poolSwapTest": "0x8B5bcC363ddE2614281aD875bad385E0A785D3B9",
+    "publicKeyHash": "0xac9bd3166b0e99180e705c20b1f33e4fdd354d060e8fcf103f7a381aee734948"
+  },
+  "official": {
+    "entryPointV07": "0x0000000071727De22E5E9d8BAf0edAc6f37da032",
+    "uniswapV4PoolManager": "0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408",
+    "poolSwapTest": "0x8B5bcC363ddE2614281aD875bad385E0A785D3B9",
+    "poolModifyLiquidityTest": "0x37429cD17Cb1454C34E7F50b09725202Fd533039",
+    "stateView": "0x571291b572ed32ce6751a2cb2486ebee8defb9b4",
+    "create2Deployer": "0x4e59b44847b379578588920cA78FbF26c0B4956C"
+  },
+  "contracts": {
+    "EntryPoint": {
+      "contractName": "EntryPoint v0.7.0 (canonical, NOT deployed by this project)",
+      "address": "0x0000000071727De22E5E9d8BAf0edAc6f37da032",
+      "chainName": "Base Sepolia",
+      "chainId": 84532,
+      "deploymentTxHash": null,
+      "deploymentBlock": null,
+      "deployer": "eth-infinitism canonical deterministic deployment",
+      "reused": true,
+      "runtimeBytecodeVerification": {
+        "status": "MATCHES_LOCAL_BUILD",
+        "detail": "0 differing bytes outside 64 immutable bytes and 53 CBOR-metadata bytes; runtime 16035 B; codehash 0x8db5ff695839d655407cc8490bb7a5d82337a86a6b39c3f0258aa6c3b582fc58",
+        "artifact": "artifacts/entrypoint/EntryPoint.sol/EntryPoint.json"
+      },
+      "sourceVerification": {
+        "blockscout": "VERIFIED_FULL_MATCH",
+        "name": "EntryPoint",
+        "compiler": "v0.8.23+commit.f704f362",
+        "url": "https://base-sepolia.blockscout.com/address/0x0000000071727De22E5E9d8BAf0edAc6f37da032?tab=contract",
+        "basescan": "NOT_PERFORMED (no Etherscan API key)"
+      },
+      "explorer": "https://sepolia.basescan.org/address/0x0000000071727De22E5E9d8BAf0edAc6f37da032",
+      "notes": "Compared with the official eth-infinitism/account-abstraction v0.7.0 source built with its upstream settings (solc 0.8.23, 1,000,000 runs, via-IR, paris)."
+    },
+    "MLDSAAccountFactory": {
+      "contractName": "MLDSAAccountFactory",
+      "address": "0xABE6e690c015392cda65c229667441aBA0b95849",
+      "chainName": "Base Sepolia",
+      "chainId": 84532,
+      "deployer": "0xb585f8e096e17dFB1f0B20FA0F9eC9Da4b2646A3",
+      "deploymentTxHash": "0x284d6c1cf8fb2255983d1be1656fc581217dd165ba3429c726d144ddbc2eaaa2",
+      "deploymentBlock": 68150595,
+      "deploymentDate": "2026-12-06T10:13:07Z",
+      "deploymentGasUsed": 1541841,
+      "deploymentFeeWei": 9251593363290,
+      "constructorConfiguration": {
+        "entryPoint": "0x0000000071727De22E5E9d8BAf0edAc6f37da032",
+        "verifier": "0x764AF6ca85AC3A5e9E1e0C07FA1236c0f2D7aeb1",
+        "keccakHelper": "0x6425644F57a329655565E9075A08D5a01f4e3aF6"
+      },
+      "relatedContracts": {
+        "entryPoint": "0x0000000071727De22E5E9d8BAf0edAc6f37da032",
+        "verifier": "0x764AF6ca85AC3A5e9E1e0C07FA1236c0f2D7aeb1",
+        "keccakHelper": "0x6425644F57a329655565E9075A08D5a01f4e3aF6"
+      },
+      "runtimeBytecodeVerification": {
+        "status": "MATCHES_LOCAL_BUILD",
+        "detail": "0 differing bytes outside 288 immutable bytes and 12 CBOR-metadata bytes; runtime 6917 B; codehash 0x12f58e405ab5bd4b9d426b13f2a612848ecef829e12a22bc305b4099c736a65f",
+        "artifact": "out/MLDSAAccountFactory.sol/MLDSAAccountFactory.json"
+      },
+      "sourceVerification": {
+        "blockscout": "VERIFIED_PARTIAL_MATCH",
+        "name": "MLDSAAccountFactory",
+        "compiler": "v0.8.26+commit.8a97fa7a",
+        "url": "https://base-sepolia.blockscout.com/address/0xABE6e690c015392cda65c229667441aBA0b95849?tab=contract",
+        "basescan": "NOT_PERFORMED (no Etherscan API key)"
+      },
+      "explorer": "https://sepolia.basescan.org/address/0xABE6e690c015392cda65c229667441aBA0b95849",
+      "notes": "No 'MLDSAAccount implementation' contract exists by design: accounts are standalone immutable contracts CREATE2-deployed by this factory (no proxies, no upgrade path)."
+    },
+    "QuantumSwapRouter": {
+      "contractName": "QuantumSwapRouter",
+      "address": "0x8f7e32c504Ad37C5cE177de67AaF609FCaB26626",
+      "chainName": "Base Sepolia",
+      "chainId": 84532,
+      "deployer": "0xb585f8e096e17dFB1f0B20FA0F9eC9Da4b2646A3",
+      "deploymentTxHash": "0xa749e5afd3cdfab5661e31a7b4da2c29bdc26b8d29f93c6345c557cd824f76db",
+      "deploymentBlock": 68150602,
+      "deploymentDate": "2026-12-06T10:13:09Z",
+      "deploymentGasUsed": 985031,
+      "deploymentFeeWei": 5910574487687,
+      "constructorConfiguration": {
+        "poolManager": "0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408"
+      },
+      "relatedContracts": {
+        "poolManager": "0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408"
+      },
+      "runtimeBytecodeVerification": {
+        "status": "MATCHES_LOCAL_BUILD",
+        "detail": "0 differing bytes outside 96 immutable bytes and 12 CBOR-metadata bytes; runtime 4331 B; codehash 0x53d60d249878db567b4c45b17abf8b3374f77a51af11c8f5faa34d38922500ce",
+        "artifact": "out/QuantumSwapRouter.sol/QuantumSwapRouter.json"
+      },
+      "sourceVerification": {
+        "blockscout": "VERIFIED_PARTIAL_MATCH",
+        "name": "QuantumSwapRouter",
+        "compiler": "v0.8.26+commit.8a97fa7a",
+        "url": "https://base-sepolia.blockscout.com/address/0x8f7e32c504Ad37C5cE177de67AaF609FCaB26626?tab=contract",
+        "basescan": "NOT_PERFORMED (no Etherscan API key)"
+      },
+      "explorer": "https://sepolia.basescan.org/address/0x8f7e32c504Ad37C5cE177de67AaF609FCaB26626"
+    },
+    "TestToken_qUSD": {
+      "contractName": "TestToken_qUSD",
+      "address": "0x6d3956F387320856b2652433CeA18f14F71A0f30",
+      "chainName": "Base Sepolia",
+      "chainId": 84532,
+      "deployer": "0xb585f8e096e17dFB1f0B20FA0F9eC9Da4b2646A3",
+      "deploymentTxHash": "0x9db9425d835c012534f5843e48a6c5c614bc95ba8d2df8a3ad900fb6bc87975f",
+      "deploymentBlock": 68150608,
+      "deploymentDate": "2026-12-06T10:13:10Z",
+      "deploymentGasUsed": 908344,
+      "deploymentFeeWei": 5450460265821,
+      "constructorConfiguration": {
+        "name": "Quantum Test USD",
+        "symbol": "qUSD",
+        "decimals": 6
+      },
+      "relatedContracts": {},
+      "runtimeBytecodeVerification": {
+        "status": "MATCHES_LOCAL_BUILD",
+        "detail": "0 differing bytes outside 96 immutable bytes and 12 CBOR-metadata bytes; runtime 3658 B; codehash 0xc2b0a3cee94a823653a9ce8af03ad6a91b93037aa1f52891e33757be70fc2eb0",
+        "artifact": "out/MockERC20.sol/MockERC20.json"
+      },
+      "sourceVerification": {
+        "blockscout": "VERIFIED_PARTIAL_MATCH",
+        "name": "MockERC20",
+        "compiler": "v0.8.26+commit.8a97fa7a",
+        "url": "https://base-sepolia.blockscout.com/address/0x6d3956F387320856b2652433CeA18f14F71A0f30?tab=contract",
+        "basescan": "NOT_PERFORMED (no Etherscan API key)"
+      },
+      "explorer": "https://sepolia.basescan.org/address/0x6d3956F387320856b2652433CeA18f14F71A0f30",
+      "notes": "Worthless MockERC20 test token with a public mint(). Priced by configuration against the genuine Chainlink feed named in the pool record; it is NOT USDC/ETH."
+    },
+    "TestToken_qETH": {
+      "contractName": "TestToken_qETH",
+      "address": "0x793dB3A2903763E2067f0B5DcE3B0948A41668B5",
+      "chainName": "Base Sepolia",
+      "chainId": 84532,
+      "deployer": "0xb585f8e096e17dFB1f0B20FA0F9eC9Da4b2646A3",
+      "deploymentTxHash": "0x556d5d397b5117d1b28bc4d03c26e422fc61fc6326fddd931afa5a3f9d23726a",
+      "deploymentBlock": 68150613,
+      "deploymentDate": "2026-12-06T10:13:11Z",
+      "deploymentGasUsed": 908344,
+      "deploymentFeeWei": 5450460265821,
+      "constructorConfiguration": {
+        "name": "Quantum Test ETH",
+        "symbol": "qETH",
+        "decimals": 18
+      },
+      "relatedContracts": {},
+      "runtimeBytecodeVerification": {
+        "status": "MATCHES_LOCAL_BUILD",
+        "detail": "0 differing bytes outside 96 immutable bytes and 12 CBOR-metadata bytes; runtime 3658 B; codehash 0xf15db71ce6a7ac7b384fecd1f79f9bc87de7ed8906903157551051f017805d1f",
+        "artifact": "out/MockERC20.sol/MockERC20.json"
+      },
+      "sourceVerification": {
+        "blockscout": "VERIFIED_PARTIAL_MATCH",
+        "name": "MockERC20",
+        "compiler": "v0.8.26+commit.8a97fa7a",
+        "url": "https://base-sepolia.blockscout.com/address/0x793dB3A2903763E2067f0B5DcE3B0948A41668B5?tab=contract",
+        "basescan": "NOT_PERFORMED (no Etherscan API key)"
+      },
+      "explorer": "https://sepolia.basescan.org/address/0x793dB3A2903763E2067f0B5DcE3B0948A41668B5",
+      "notes": "Worthless MockERC20 test token with a public mint(). Priced by configuration against the genuine Chainlink feed named in the pool record; it is NOT USDC/ETH."
+    },
+    "QuantumSwapGuardHook_chainlink": {
+      "contractName": "QuantumSwapGuardHook_chainlink",
+      "address": "0xd9DF5A70A9de1CB3d60d5c8c8cBcF00D5c4fa040",
+      "chainName": "Base Sepolia",
+      "chainId": 84532,
+      "deployer": "0xb585f8e096e17dFB1f0B20FA0F9eC9Da4b2646A3",
+      "deploymentTxHash": "0x944ed59c776db402171d89942079204b2e48ff0a0cca8c0d16fafeea8e6e552b",
+      "deploymentBlock": 68151431,
+      "deploymentDate": "2026-12-06T10:15:55Z",
+      "deploymentGasUsed": 3766936,
+      "deploymentFeeWei": 22602525890084,
+      "constructorConfiguration": {
+        "minFee": "500",
+        "maxFee": "10000",
+        "maxFeeStep": "2000",
+        "minUpdateInterval": "60",
+        "initialFee": 3000,
+        "tickSpacing": 60,
+        "initialTick": 203809,
+        "feeAdminPublicKeyHash": "0xac9bd3166b0e99180e705c20b1f33e4fdd354d060e8fcf103f7a381aee734948",
+        "feeAdminKeyBlob": "0x6f2A77092647a7430D044c64aAe51BFD8648C48c",
+        "verifier": "0x764AF6ca85AC3A5e9E1e0C07FA1236c0f2D7aeb1",
+        "poolManager": "0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408",
+        "trustedRouter": "0x8f7e32c504Ad37C5cE177de67AaF609FCaB26626",
+        "accountFactory": "0xABE6e690c015392cda65c229667441aBA0b95849",
+        "valuer": "0x0911e6BE93276524D5E98480311622775568FC9B",
+        "hookFlags": "0x2040 (BEFORE_INITIALIZE | AFTER_SWAP)"
+      },
+      "relatedContracts": {
+        "valuer": "0x0911e6BE93276524D5E98480311622775568FC9B",
+        "router": "0x8f7e32c504Ad37C5cE177de67AaF609FCaB26626",
+        "poolId": "0x5caac6d3ab90f4a4c5adaa8b56b11860992126e3b38e6712b3b343a20da91807"
+      },
+      "runtimeBytecodeVerification": {
+        "status": "MATCHES_LOCAL_BUILD",
+        "detail": "0 differing bytes outside 1376 immutable bytes and 12 CBOR-metadata bytes; runtime 10547 B; codehash 0xf9525dd921c9292904034b026aef7794c0e0bf72323a4638cf69a496f4535688",
+        "artifact": "out/QuantumSwapGuardHook.sol/QuantumSwapGuardHook.json"
+      },
+      "sourceVerification": {
+        "blockscout": "VERIFIED_PARTIAL_MATCH",
+        "name": "QuantumSwapGuardHook",
+        "compiler": "v0.8.26+commit.8a97fa7a",
+        "url": "https://base-sepolia.blockscout.com/address/0xd9DF5A70A9de1CB3d60d5c8c8cBcF00D5c4fa040?tab=contract",
+        "basescan": "NOT_PERFORMED (no Etherscan API key)"
+      },
+      "explorer": "https://sepolia.basescan.org/address/0xd9DF5A70A9de1CB3d60d5c8c8cBcF00D5c4fa040",
+      "notes": "CREATE2 deployment through 0x4e59\u2026956C; the constructor created the pool and set its first fee. Fee-admin key = the existing Base Sepolia admin key (signatures stay bound to this hook's address)."
+    },
+    "ChainlinkUsdValuer_chainlink": {
+      "contractName": "ChainlinkUsdValuer_chainlink",
+      "address": "0x0911e6BE93276524D5E98480311622775568FC9B",
+      "chainName": "Base Sepolia",
+      "chainId": 84532,
+      "deployer": "0xb585f8e096e17dFB1f0B20FA0F9eC9Da4b2646A3",
+      "deploymentTxHash": "0x3cb1b1e061c7052b3d655b0887d5a201a024ebf887eda34338ca889872ef9db2",
+      "deploymentBlock": 68151424,
+      "deploymentDate": "2026-12-06T10:15:53Z",
+      "deploymentGasUsed": 665264,
+      "deploymentFeeWei": 3991783538296,
+      "constructorConfiguration": {
+        "currency0": "0x6d3956F387320856b2652433CeA18f14F71A0f30",
+        "currency1": "0x793dB3A2903763E2067f0B5DcE3B0948A41668B5",
+        "feeds(usd,eth)": [
+          "0xd30e2101a97dcbAeBCBC04F14C3f624E67A35165",
+          "0x4aDC67696bA383F43DD60A9e78F2C97Fbbfc7cb1"
+        ],
+        "maxStalenessSeconds(usd,eth)": [
+          90000,
+          3600
+        ]
+      },
+      "relatedContracts": {
+        "hook": "0xd9DF5A70A9de1CB3d60d5c8c8cBcF00D5c4fa040"
+      },
+      "runtimeBytecodeVerification": {
+        "status": "MATCHES_LOCAL_BUILD",
+        "detail": "0 differing bytes outside 640 immutable bytes and 12 CBOR-metadata bytes; runtime 2680 B; codehash 0xfba330bcfbd8d13ccd422cc88e1355762084328662890e6cfa0c9b24ee9060a5",
+        "artifact": "out/ChainlinkUsdValuer.sol/ChainlinkUsdValuer.json"
+      },
+      "sourceVerification": {
+        "blockscout": "VERIFIED_PARTIAL_MATCH",
+        "name": "ChainlinkUsdValuer",
+        "compiler": "v0.8.26+commit.8a97fa7a",
+        "url": "https://base-sepolia.blockscout.com/address/0x0911e6BE93276524D5E98480311622775568FC9B?tab=contract",
+        "basescan": "NOT_PERFORMED (no Etherscan API key)"
+      },
+      "explorer": "https://sepolia.basescan.org/address/0x0911e6BE93276524D5E98480311622775568FC9B"
+    },
+    "QuantumSwapGuardHook_fault": {
+      "contractName": "QuantumSwapGuardHook_fault",
+      "address": "0xeb7cc683C9fBcc543d2B42Adcf021a7B4Ce3a040",
+      "chainName": "Base Sepolia",
+      "chainId": 84532,
+      "deployer": "0xb585f8e096e17dFB1f0B20FA0F9eC9Da4b2646A3",
+      "deploymentTxHash": "0x9ebd4a591f7ddff438219ab00befe3e2700f2cd665b3010097c54a61b9919421",
+      "deploymentBlock": 68152275,
+      "deploymentDate": "2026-12-06T10:18:43Z",
+      "deploymentGasUsed": 3766980,
+      "deploymentFeeWei": 22602672235889,
+      "constructorConfiguration": {
+        "minFee": "500",
+        "maxFee": "10000",
+        "maxFeeStep": "2000",
+        "minUpdateInterval": "60",
+        "initialFee": 3000,
+        "tickSpacing": 60,
+        "initialTick": 203787,
+        "feeAdminPublicKeyHash": "0xac9bd3166b0e99180e705c20b1f33e4fdd354d060e8fcf103f7a381aee734948",
+        "feeAdminKeyBlob": "0x6f2A77092647a7430D044c64aAe51BFD8648C48c",
+        "verifier": "0x764AF6ca85AC3A5e9E1e0C07FA1236c0f2D7aeb1",
+        "poolManager": "0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408",
+        "trustedRouter": "0x8f7e32c504Ad37C5cE177de67AaF609FCaB26626",
+        "accountFactory": "0xABE6e690c015392cda65c229667441aBA0b95849",
+        "valuer": "0x05076d5f62B45be6120EDC493d36d2E34A336A2B",
+        "hookFlags": "0x2040 (BEFORE_INITIALIZE | AFTER_SWAP)"
+      },
+      "relatedContracts": {
+        "valuer": "0x05076d5f62B45be6120EDC493d36d2E34A336A2B",
+        "router": "0x8f7e32c504Ad37C5cE177de67AaF609FCaB26626",
+        "poolId": "0x51142cb7052400be4387cf1b8ab03175f892d720914bff1ee4b9eb772258bfd9"
+      },
+      "runtimeBytecodeVerification": {
+        "status": "MATCHES_LOCAL_BUILD",
+        "detail": "0 differing bytes outside 1376 immutable bytes and 12 CBOR-metadata bytes; runtime 10547 B; codehash 0x583ea960ebf7add0bef9083afd8fc7fd4d472386fa451201a0034b4b7f09129f",
+        "artifact": "out/QuantumSwapGuardHook.sol/QuantumSwapGuardHook.json"
+      },
+      "sourceVerification": {
+        "blockscout": "VERIFIED_PARTIAL_MATCH",
+        "name": "QuantumSwapGuardHook",
+        "compiler": "v0.8.26+commit.8a97fa7a",
+        "url": "https://base-sepolia.blockscout.com/address/0xeb7cc683C9fBcc543d2B42Adcf021a7B4Ce3a040?tab=contract",
+        "basescan": "NOT_PERFORMED (no Etherscan API key)"
+      },
+      "explorer": "https://sepolia.basescan.org/address/0xeb7cc683C9fBcc543d2B42Adcf021a7B4Ce3a040",
+      "notes": "CREATE2 deployment through 0x4e59\u2026956C; the constructor created the pool and set its first fee. Fee-admin key = the existing Base Sepolia admin key (signatures stay bound to this hook's address)."
+    },
+    "ChainlinkUsdValuer_fault": {
+      "contractName": "ChainlinkUsdValuer_fault",
+      "address": "0x05076d5f62B45be6120EDC493d36d2E34A336A2B",
+      "chainName": "Base Sepolia",
+      "chainId": 84532,
+      "deployer": "0xb585f8e096e17dFB1f0B20FA0F9eC9Da4b2646A3",
+      "deploymentTxHash": "0x850ba03676731b557e62ae7abb9ff8cbe5555aa41d71e7fab274f8d06825b229",
+      "deploymentBlock": 68152268,
+      "deploymentDate": "2026-12-06T10:18:42Z",
+      "deploymentGasUsed": 654458,
+      "deploymentFeeWei": 3926921837817,
+      "constructorConfiguration": {
+        "currency0": "0x6d3956F387320856b2652433CeA18f14F71A0f30",
+        "currency1": "0x793dB3A2903763E2067f0B5DcE3B0948A41668B5",
+        "feeds(usd,eth)": [
+          "0xF75Bedd8DA53f5792E0e8413a175cC6Aa97F9557",
+          "0x2274A2E815975f41cB17f5eb3C78dAf73a64e648"
+        ],
+        "maxStalenessSeconds(usd,eth)": [
+          90000,
+          3600
+        ]
+      },
+      "relatedContracts": {
+        "hook": "0xeb7cc683C9fBcc543d2B42Adcf021a7B4Ce3a040"
+      },
+      "runtimeBytecodeVerification": {
+        "status": "MATCHES_LOCAL_BUILD",
+        "detail": "0 differing bytes outside 640 immutable bytes and 12 CBOR-metadata bytes; runtime 2680 B; codehash 0xbfec0aeac511f1b71fbed4400b12d3a16585389b624fa1aae39bccfecb8071f2",
+        "artifact": "out/ChainlinkUsdValuer.sol/ChainlinkUsdValuer.json"
+      },
+      "sourceVerification": {
+        "blockscout": "VERIFIED_PARTIAL_MATCH",
+        "name": "ChainlinkUsdValuer",
+        "compiler": "v0.8.26+commit.8a97fa7a",
+        "url": "https://base-sepolia.blockscout.com/address/0x05076d5f62B45be6120EDC493d36d2E34A336A2B?tab=contract",
+        "basescan": "NOT_PERFORMED (no Etherscan API key)"
+      },
+      "explorer": "https://sepolia.basescan.org/address/0x05076d5f62B45be6120EDC493d36d2E34A336A2B"
+    },
+    "FaultInjectableAggregator_TestFeed_USD": {
+      "contractName": "FaultInjectableAggregator_TestFeed_USD",
+      "address": "0xF75Bedd8DA53f5792E0e8413a175cC6Aa97F9557",
+      "chainName": "Base Sepolia",
+      "chainId": 84532,
+      "deployer": "0xb585f8e096e17dFB1f0B20FA0F9eC9Da4b2646A3",
+      "deploymentTxHash": "0xcc00758b2f35b1ae05dca1bfdfb1cc2d296cd2b1574f40d798c94d5afe2c2bfb",
+      "deploymentBlock": 68152254,
+      "deploymentDate": "2026-12-06T10:18:39Z",
+      "deploymentGasUsed": 618511,
+      "deploymentFeeWei": 3711203634862,
+      "constructorConfiguration": {
+        "decimals": 8,
+        "operator": "0xb585f8e096e17dFB1f0B20FA0F9eC9Da4b2646A3"
+      },
+      "relatedContracts": {
+        "valuer": "0x05076d5f62B45be6120EDC493d36d2E34A336A2B"
+      },
+      "runtimeBytecodeVerification": {
+        "status": "MATCHES_LOCAL_BUILD",
+        "detail": "0 differing bytes outside 160 immutable bytes and 12 CBOR-metadata bytes; runtime 2168 B; codehash 0x892cbf202f9807fc2118cd6b760e3be3ef3848e564cfbd3b86afc2b94b0044a6",
+        "artifact": "out/FaultInjectableAggregator.sol/FaultInjectableAggregator.json"
+      },
+      "sourceVerification": {
+        "blockscout": "VERIFIED_PARTIAL_MATCH",
+        "name": "FaultInjectableAggregator",
+        "compiler": "v0.8.26+commit.8a97fa7a",
+        "url": "https://base-sepolia.blockscout.com/address/0xF75Bedd8DA53f5792E0e8413a175cC6Aa97F9557?tab=contract",
+        "basescan": "NOT_PERFORMED (no Etherscan API key)"
+      },
+      "explorer": "https://sepolia.basescan.org/address/0xF75Bedd8DA53f5792E0e8413a175cC6Aa97F9557",
+      "notes": "NOT_CHAINLINK_TEST_FIXTURE: deployer-controlled test feed used only to exercise oracle-failure paths."
+    },
+    "FaultInjectableAggregator_TestFeed_ETH": {
+      "contractName": "FaultInjectableAggregator_TestFeed_ETH",
+      "address": "0x2274A2E815975f41cB17f5eb3C78dAf73a64e648",
+      "chainName": "Base Sepolia",
+      "chainId": 84532,
+      "deployer": "0xb585f8e096e17dFB1f0B20FA0F9eC9Da4b2646A3",
+      "deploymentTxHash": "0xc06735ffaec64911aa029fde8bdba5557803c373bbfc232600e075185c7d943e",
+      "deploymentBlock": 68152261,
+      "deploymentDate": "2026-12-06T10:18:41Z",
+      "deploymentGasUsed": 618511,
+      "deploymentFeeWei": 3711203819101,
+      "constructorConfiguration": {
+        "decimals": 8,
+        "operator": "0xb585f8e096e17dFB1f0B20FA0F9eC9Da4b2646A3"
+      },
+      "relatedContracts": {
+        "valuer": "0x05076d5f62B45be6120EDC493d36d2E34A336A2B"
+      },
+      "runtimeBytecodeVerification": {
+        "status": "MATCHES_LOCAL_BUILD",
+        "detail": "0 differing bytes outside 160 immutable bytes and 12 CBOR-metadata bytes; runtime 2168 B; codehash 0x892cbf202f9807fc2118cd6b760e3be3ef3848e564cfbd3b86afc2b94b0044a6",
+        "artifact": "out/FaultInjectableAggregator.sol/FaultInjectableAggregator.json"
+      },
+      "sourceVerification": {
+        "blockscout": "VERIFIED_PARTIAL_MATCH",
+        "name": "FaultInjectableAggregator",
+        "compiler": "v0.8.26+commit.8a97fa7a",
+        "url": "https://base-sepolia.blockscout.com/address/0x2274A2E815975f41cB17f5eb3C78dAf73a64e648?tab=contract",
+        "basescan": "NOT_PERFORMED (no Etherscan API key)"
+      },
+      "explorer": "https://sepolia.basescan.org/address/0x2274A2E815975f41cB17f5eb3C78dAf73a64e648",
+      "notes": "NOT_CHAINLINK_TEST_FIXTURE: deployer-controlled test feed used only to exercise oracle-failure paths."
+    },
+    "QuantumSwapGuardHook_real": {
+      "contractName": "QuantumSwapGuardHook_real",
+      "address": "0xa97b5E87fD8674FFBC36b69A8a8652A505a9A040",
+      "chainName": "Base Sepolia",
+      "chainId": 84532,
+      "deployer": "0xb585f8e096e17dFB1f0B20FA0F9eC9Da4b2646A3",
+      "deploymentTxHash": "0x96611c57fd2c069ff5f28a3db63531e5815a4e608874c19ed43d44a6153f65b2",
+      "deploymentBlock": 68157792,
+      "deploymentDate": "2026-12-06T10:37:07Z",
+      "deploymentGasUsed": 3766764,
+      "deploymentFeeWei": 22601083661062,
+      "constructorConfiguration": {
+        "minFee": "500",
+        "maxFee": "10000",
+        "maxFeeStep": "2000",
+        "minUpdateInterval": "60",
+        "initialFee": 3000,
+        "tickSpacing": 60,
+        "initialTick": 203796,
+        "feeAdminPublicKeyHash": "0xac9bd3166b0e99180e705c20b1f33e4fdd354d060e8fcf103f7a381aee734948",
+        "feeAdminKeyBlob": "0x6f2A77092647a7430D044c64aAe51BFD8648C48c",
+        "verifier": "0x764AF6ca85AC3A5e9E1e0C07FA1236c0f2D7aeb1",
+        "poolManager": "0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408",
+        "trustedRouter": "0x8f7e32c504Ad37C5cE177de67AaF609FCaB26626",
+        "accountFactory": "0xABE6e690c015392cda65c229667441aBA0b95849",
+        "valuer": "0xA702eA1F91ac32bcC69F0e61F0282E2f3d2a722F",
+        "hookFlags": "0x2040 (BEFORE_INITIALIZE | AFTER_SWAP)"
+      },
+      "relatedContracts": {
+        "valuer": "0xA702eA1F91ac32bcC69F0e61F0282E2f3d2a722F",
+        "router": "0x8f7e32c504Ad37C5cE177de67AaF609FCaB26626",
+        "poolId": "0xf884937842287dbe4a2b20f25e2d994ef3707d4e3b5b8a96c60bb55d3601b308"
+      },
+      "runtimeBytecodeVerification": {
+        "status": "MATCHES_LOCAL_BUILD",
+        "detail": "0 differing bytes outside 1376 immutable bytes and 12 CBOR-metadata bytes; runtime 10547 B; codehash 0xc9a948c62b82420c0869be27726e02243642324046012b85e51be602906a10db",
+        "artifact": "out/QuantumSwapGuardHook.sol/QuantumSwapGuardHook.json"
+      },
+      "sourceVerification": {
+        "blockscout": "VERIFIED_PARTIAL_MATCH",
+        "name": "QuantumSwapGuardHook",
+        "compiler": "v0.8.26+commit.8a97fa7a",
+        "url": "https://base-sepolia.blockscout.com/address/0xa97b5E87fD8674FFBC36b69A8a8652A505a9A040?tab=contract",
+        "basescan": "NOT_PERFORMED (no Etherscan API key)"
+      },
+      "explorer": "https://sepolia.basescan.org/address/0xa97b5E87fD8674FFBC36b69A8a8652A505a9A040",
+      "notes": "CREATE2 deployment through 0x4e59\u2026956C; the constructor created the pool and set its first fee. Fee-admin key = the existing Base Sepolia admin key (signatures stay bound to this hook's address)."
+    },
+    "ChainlinkUsdValuer_real": {
+      "contractName": "ChainlinkUsdValuer_real",
+      "address": "0xA702eA1F91ac32bcC69F0e61F0282E2f3d2a722F",
+      "chainName": "Base Sepolia",
+      "chainId": 84532,
+      "deployer": "0xb585f8e096e17dFB1f0B20FA0F9eC9Da4b2646A3",
+      "deploymentTxHash": "0x69d33a3efab22640266bc54f53b373d7910f6be98b06bb843dc5880cf8e775c8",
+      "deploymentBlock": 68157786,
+      "deploymentDate": "2026-12-06T10:37:06Z",
+      "deploymentGasUsed": 676455,
+      "deploymentFeeWei": 4058839094076,
+      "constructorConfiguration": {
+        "currency0": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+        "currency1": "0x4200000000000000000000000000000000000006",
+        "feeds(usd,eth)": [
+          "0xd30e2101a97dcbAeBCBC04F14C3f624E67A35165",
+          "0x4aDC67696bA383F43DD60A9e78F2C97Fbbfc7cb1"
+        ],
+        "maxStalenessSeconds(usd,eth)": [
+          90000,
+          3600
+        ]
+      },
+      "relatedContracts": {
+        "hook": "0xa97b5E87fD8674FFBC36b69A8a8652A505a9A040"
+      },
+      "runtimeBytecodeVerification": {
+        "status": "MATCHES_LOCAL_BUILD",
+        "detail": "0 differing bytes outside 640 immutable bytes and 12 CBOR-metadata bytes; runtime 2680 B; codehash 0xd7c95045c0a30bf0f84c83e82962b2c5f628481a3c7ae854adba13e6d59c8297",
+        "artifact": "out/ChainlinkUsdValuer.sol/ChainlinkUsdValuer.json"
+      },
+      "sourceVerification": {
+        "blockscout": "VERIFIED_PARTIAL_MATCH",
+        "name": "ChainlinkUsdValuer",
+        "compiler": "v0.8.26+commit.8a97fa7a",
+        "url": "https://base-sepolia.blockscout.com/address/0xA702eA1F91ac32bcC69F0e61F0282E2f3d2a722F?tab=contract",
+        "basescan": "NOT_PERFORMED (no Etherscan API key)"
+      },
+      "explorer": "https://sepolia.basescan.org/address/0xA702eA1F91ac32bcC69F0e61F0282E2f3d2a722F"
+    },
+    "MLDSA44Verifier": {
+      "contractName": "MLDSA44Verifier (reused from the original deployment)",
+      "address": "0x764AF6ca85AC3A5e9E1e0C07FA1236c0f2D7aeb1",
+      "chainName": "Base Sepolia",
+      "chainId": 84532,
+      "reused": true,
+      "runtimeBytecodeVerification": {
+        "status": "MATCHES_LOCAL_BUILD",
+        "detail": "0 differing bytes outside 192 immutable bytes and 53 CBOR-metadata bytes; runtime 24032 B; codehash 0xc367de3ee5120627e15c3cd545926047c339832de9a96a003576ecf4427952e3",
+        "artifact": "artifacts/verifier/MLDSA44Verifier.sol/MLDSA44Verifier.json"
+      },
+      "sourceVerification": {
+        "blockscout": "VERIFIED_FULL_MATCH",
+        "name": "MLDSA44Verifier",
+        "compiler": "v0.8.30+commit.73712a01",
+        "url": "https://base-sepolia.blockscout.com/address/0x764AF6ca85AC3A5e9E1e0C07FA1236c0f2D7aeb1?tab=contract",
+        "basescan": "NOT_PERFORMED (no Etherscan API key)"
+      },
+      "explorer": "https://sepolia.basescan.org/address/0x764AF6ca85AC3A5e9E1e0C07FA1236c0f2D7aeb1"
+    },
+    "KeccakHelper": {
+      "contractName": "Keccak-f[1600] helper (reused, raw runtime)",
+      "address": "0x6425644F57a329655565E9075A08D5a01f4e3aF6",
+      "chainName": "Base Sepolia",
+      "chainId": 84532,
+      "reused": true,
+      "runtimeBytecodeVerification": {
+        "status": "MATCHES_HELPER_HEX",
+        "codehash": "0x4afb4435879cdf8e50474c7aab2bc3a679caed432550ad6dba64f509309a817b"
+      },
+      "sourceVerification": {
+        "blockscout": "NOT_SOURCE_VERIFIABLE (raw bytecode)"
+      },
+      "explorer": "https://sepolia.basescan.org/address/0x6425644F57a329655565E9075A08D5a01f4e3aF6"
+    },
+    "FeeAdminKeyBlob": {
+      "contractName": "ML-DSA-44 public-key blob of the fee-admin key (reused)",
+      "address": "0x6f2A77092647a7430D044c64aAe51BFD8648C48c",
+      "chainName": "Base Sepolia",
+      "chainId": 84532,
+      "reused": true,
+      "runtimeBytecodeVerification": {
+        "status": "CHECKED_BY_PREFLIGHT (== prepare.py(public key))",
+        "codehash": "0xc93e13066be88df713d6fb4b3375043c216d4545cabbabbca2b73007cbb3d2c4"
+      },
+      "explorer": "https://sepolia.basescan.org/address/0x6f2A77092647a7430D044c64aAe51BFD8648C48c"
+    }
+  },
+  "pools": {
+    "chainlink": {
+      "poolId": "0x5caac6d3ab90f4a4c5adaa8b56b11860992126e3b38e6712b3b343a20da91807",
+      "hook": "0xd9DF5A70A9de1CB3d60d5c8c8cBcF00D5c4fa040",
+      "currency0": "0x6d3956F387320856b2652433CeA18f14F71A0f30",
+      "currency1": "0x793dB3A2903763E2067f0B5DcE3B0948A41668B5",
+      "fee": "dynamic (0x800000)",
+      "tickSpacing": 60,
+      "oracleKind": "CHAINLINK (genuine feeds, see oracles)",
+      "initialTick": 203809,
+      "hookDeploymentTx": "0x944ed59c776db402171d89942079204b2e48ff0a0cca8c0d16fafeea8e6e552b",
+      "note": "qUSD/qETH are WORTHLESS test tokens priced by configuration against the genuine Chainlink USDC/USD and ETH/USD feeds. Real USDC/WETH balances on the deployer (~35 USDC, ~0.35 ETH) cannot reach the $10,001-$50,000 test sizes."
+    },
+    "real": {
+      "poolId": "0xf884937842287dbe4a2b20f25e2d994ef3707d4e3b5b8a96c60bb55d3601b308",
+      "hook": "0xa97b5E87fD8674FFBC36b69A8a8652A505a9A040",
+      "currency0": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+      "currency1": "0x4200000000000000000000000000000000000006",
+      "fee": "dynamic (0x800000)",
+      "tickSpacing": 60,
+      "oracleKind": "CHAINLINK (genuine feeds)",
+      "initialTick": 203796,
+      "hookDeploymentTx": "0x96611c57fd2c069ff5f28a3db63531e5815a4e608874c19ed43d44a6153f65b2",
+      "note": "REAL tokens: Circle testnet USDC (0x036C...CF7e, 6 dec) and the WETH9 predeploy (0x4200...0006, 18 dec), valued by the genuine Chainlink USDC/USD and ETH/USD feeds. Liquidity is only ~$19, so the $10,000 threshold cannot be exercised on this pool."
+    },
+    "fault": {
+      "poolId": "0x51142cb7052400be4387cf1b8ab03175f892d720914bff1ee4b9eb772258bfd9",
+      "hook": "0xeb7cc683C9fBcc543d2B42Adcf021a7B4Ce3a040",
+      "currency0": "0x6d3956F387320856b2652433CeA18f14F71A0f30",
+      "currency1": "0x793dB3A2903763E2067f0B5DcE3B0948A41668B5",
+      "fee": "dynamic (0x800000)",
+      "tickSpacing": 60,
+      "oracleKind": "NOT_CHAINLINK_TEST_FIXTURE",
+      "initialTick": 203787,
+      "hookDeploymentTx": "0x9ebd4a591f7ddff438219ab00befe3e2700f2cd665b3010097c54a61b9919421",
+      "note": "Oracle-fault test instance: feeds are deployer-controlled FaultInjectableAggregator contracts."
+    }
+  },
+  "oracles": {
+    "chainlink_ETH_USD": {
+      "address": "0x4aDC67696bA383F43DD60A9e78F2C97Fbbfc7cb1",
+      "description": "ETH / USD",
+      "baseCurrency": "ETH",
+      "quoteCurrency": "USD",
+      "decimals": 8,
+      "heartbeatSeconds": 1200,
+      "configuredMaxStalenessSeconds": 3600,
+      "assignedToToken": "qETH",
+      "network": "Base Sepolia (Chainlink data feed, genuine)"
+    },
+    "chainlink_USDC_USD": {
+      "address": "0xd30e2101a97dcbAeBCBC04F14C3f624E67A35165",
+      "description": "USDC / USD",
+      "baseCurrency": "USDC",
+      "quoteCurrency": "USD",
+      "decimals": 8,
+      "heartbeatSeconds": 86400,
+      "configuredMaxStalenessSeconds": 90000,
+      "assignedToToken": "qUSD",
+      "network": "Base Sepolia (Chainlink data feed, genuine)"
+    },
+    "testFixture_USD": {
+      "address": "0xF75Bedd8DA53f5792E0e8413a175cC6Aa97F9557",
+      "kind": "NOT_CHAINLINK_TEST_FIXTURE",
+      "used_by": "fault pool"
+    },
+    "testFixture_ETH": {
+      "address": "0x2274A2E815975f41cB17f5eb3C78dAf73a64e648",
+      "kind": "NOT_CHAINLINK_TEST_FIXTURE",
+      "used_by": "fault pool"
+    }
+  },
+  "tokens": {
+    "qUSD": {
+      "address": "0x6d3956F387320856b2652433CeA18f14F71A0f30",
+      "decimals": 6,
+      "kind": "worthless test token"
+    },
+    "qETH": {
+      "address": "0x793dB3A2903763E2067f0B5DcE3B0948A41668B5",
+      "decimals": 18,
+      "kind": "worthless test token"
+    }
+  },
+  "wallets": [
+    {
+      "address": "0x9d978dcA3d0a62B209174c8710C1B07D58f929Fe",
+      "chainName": "Base Sepolia",
+      "chainId": 84532,
+      "createdBy": "0xb585f8e096e17dFB1f0B20FA0F9eC9Da4b2646A3",
+      "creationTxHash": "0xdf47c70b740519f0810eff01f612228823d5e2c55f06426f466eaf5c6d47dd49",
+      "creationBlock": 68153625,
+      "creationDate": "2026-12-06T10:23:13Z",
+      "publicKeyHash": "0xf0d84d49739753f949fbcddd0f4e23115cec570d6994c74782598b8e86e42e2c",
+      "publicKeyBlob": "0x1c2fe11798b9b8ff67654086b2056f18164952a9",
+      "publicKeyBlobTxHash": "0xc0d900ee6762a16478a12b025365be1b76a727261e60ab19b82dc49930e13b03",
+      "publicKeyBlobCodehash": "0x49ca9f757f9d24eee97483d6d5ef06015014e7f5e156fa2006c6880b1bbe627e",
+      "entryPoint": "0x0000000071727De22E5E9d8BAf0edAc6f37da032",
+      "verifier": "0x764AF6ca85AC3A5e9E1e0C07FA1236c0f2D7aeb1",
+      "factory": "0xABE6e690c015392cda65c229667441aBA0b95849",
+      "onchainChecks": {
+        "publicKeyHash()": "0xf0d84d49739753f949fbcddd0f4e23115cec570d6994c74782598b8e86e42e2c",
+        "pkBlob()": "0x1C2fe11798b9B8Ff67654086b2056f18164952a9",
+        "entryPoint()": "0x0000000071727De22E5E9d8BAf0edAc6f37da032",
+        "factory.isAccount": "true"
+      },
+      "runtimeBytecodeVerification": {
+        "status": "MATCHES_LOCAL_BUILD",
+        "detail": "0 differing bytes outside 320 immutable bytes and 12 CBOR-metadata bytes; runtime 3678 B; codehash 0x55eb08a451d04c398c1d5f526fe4f99e92219f868cab08767cc32a3ba7f13f45",
+        "artifact": "out/MLDSAAccount.sol/MLDSAAccount.json"
+      },
+      "sourceVerification": {
+        "blockscout": "VERIFIED_PARTIAL_MATCH",
+        "name": "MLDSAAccount",
+        "compiler": "v0.8.26+commit.8a97fa7a",
+        "url": "https://base-sepolia.blockscout.com/address/0x9d978dcA3d0a62B209174c8710C1B07D58f929Fe?tab=contract",
+        "basescan": "NOT_PERFORMED (no Etherscan API key)"
+      },
+      "privateKey": "LOCAL FILE ONLY, outside the repository (~/.clanker-0134987/keys/base-sepolia-wallet-mldsa.json); not recorded here",
+      "explorer": "https://sepolia.basescan.org/address/0x9d978dcA3d0a62B209174c8710C1B07D58f929Fe",
+      "recovery": "NONE BY DESIGN: losing the key permanently locks this wallet"
+    }
+  ]
+}

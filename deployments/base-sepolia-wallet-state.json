@@ -1,0 +1,10 @@
+{
+  "wallet": "0x9d978dcA3d0a62B209174c8710C1B07D58f929Fe",
+  "blob": "0x1c2fe11798b9b8ff67654086b2056f18164952a9",
+  "keyFile": "base-sepolia-wallet-mldsa.json",
+  "publicKeyHash": "0xf0d84d49739753f949fbcddd0f4e23115cec570d6994c74782598b8e86e42e2c",
+  "recipient": "0x45a40476Bb96e6bedfB5337f013d6eC390533515",
+  "createdBlock": 68153625,
+  "createTx": "0xdf47c70b740519f0810eff01f612228823d5e2c55f06426f466eaf5c6d47dd49",
+  "blobTx": "0xc0d900ee6762a16478a12b025365be1b76a727261e60ab19b82dc49930e13b03"
+}

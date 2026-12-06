@@ -1,0 +1,2633 @@
+{
+  "updated": "2026-12-06T10:39:07.559Z",
+  "network": "Base Sepolia (84532)",
+  "results": [
+    {
+      "id": "W01",
+      "section": "wallet",
+      "name": "Generate new ML-DSA-44 keypair locally (key file outside repo, mode 0600)",
+      "expected": "key generated, public key written",
+      "observed": "publicKeyHash 0xf0d84d49739753f949fbcddd0f4e23115cec570d6994c74782598b8e86e42e2c, largeT1Coeffs 1007, seed re-derives pk: true",
+      "pass": true,
+      "txs": []
+    },
+    {
+      "id": "W02",
+      "section": "wallet",
+      "name": "Deploy prepared public-key blob (data contract)",
+      "expected": "code == prepare.py(pk), 20,545 B, starts 0x00",
+      "observed": "0x1c2fe11798b9b8ff67654086b2056f18164952a9: 20545 B, codehash 0x49ca9f757f9d24eee97483d6d5ef06015014e7f5e156fa2006c6880b1bbe627e, matches prepare.py: true",
+      "pass": true,
+      "txs": [
+        {
+          "label": "deploy wallet public-key blob",
+          "hash": "0xc0d900ee6762a16478a12b025365be1b76a727261e60ab19b82dc49930e13b03",
+          "status": "success",
+          "block": 68153613,
+          "gasUsed": 4434529,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "1656158808",
+          "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+          "to": null,
+          "contractAddress": "0x1c2fe11798b9b8ff67654086b2056f18164952a9",
+          "feeWei": "26608830158808"
+        }
+      ]
+    },
+    {
+      "id": "W03",
+      "section": "wallet",
+      "name": "Create smart wallet; verify on-chain public key, EntryPoint, verifier, factory registration",
+      "expected": "all configuration matches the new key",
+      "observed": "wallet 0x9d978dcA3d0a62B209174c8710C1B07D58f929Fe; createdAtPredictedAddress=true, publicKeyHashOnchain=true, pkBlob=true, pkBlobCodehash=true, entryPoint=true, verifier=true, registeredByFactory=true",
+      "pass": true,
+      "txs": [
+        {
+          "label": "factory.createAccount(pk, blob)",
+          "hash": "0xdf47c70b740519f0810eff01f612228823d5e2c55f06426f466eaf5c6d47dd49",
+          "status": "success",
+          "block": 68153625,
+          "gasUsed": 2144517,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "115155411",
+          "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+          "to": "0xabe6e690c015392cda65c229667441aba0b95849",
+          "contractAddress": null,
+          "feeWei": "12867217155411"
+        }
+      ]
+    },
+    {
+      "id": "W04",
+      "section": "wallet",
+      "name": "No ECDSA fallback, recovery, rotation or admin path (deployed runtime scan + selector probes)",
+      "expected": "no SSTORE/DELEGATECALL/CALLCODE/CREATE/SELFDESTRUCT; all admin selectors revert",
+      "observed": "dangerous opcodes found: [none]; setPublicKey(bytes):reverts; transferOwnership(address):reverts; recover(address):reverts; addGuardian(address):reverts; rotateKey(bytes):reverts; upgradeTo(address):reverts; owner():reverts; runtime 3678 B",
+      "pass": true,
+      "txs": []
+    },
+    {
+      "id": "W05",
+      "section": "wallet",
+      "name": "Native transfer of 0.0001 ETH via UserOperation",
+      "expected": "UserOperation succeeds (ML-DSA-44 validated on-chain) and state changes",
+      "observed": "tx 0xe0e28b920e5f616e5d3f15bf6d899428987169a14c8647b94dfc3270b21c2776 status success, userOp success=true, handleOps gas 1452328, userOp gas 1515818; recipient +100000000000000 wei",
+      "pass": true,
+      "txs": [
+        {
+          "label": "Native transfer of 0.0001 ETH via UserOperation",
+          "hash": "0xe0e28b920e5f616e5d3f15bf6d899428987169a14c8647b94dfc3270b21c2776",
+          "status": "success",
+          "block": 68153700,
+          "gasUsed": 1452328,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "213662130",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "8714181662130"
+        }
+      ]
+    },
+    {
+      "id": "W06",
+      "section": "wallet",
+      "name": "ERC-20 transfer (10 qUSD) via UserOperation",
+      "expected": "UserOperation succeeds (ML-DSA-44 validated on-chain) and state changes",
+      "observed": "tx 0x45b5986d1771a1821ab06cc19a4dacfea2471153f9a9ec0716f729dad2b5d449 status success, userOp success=true, handleOps gas 1413225, userOp gas 1476401; recipient +10000000 units",
+      "pass": true,
+      "txs": [
+        {
+          "label": "ERC-20 transfer (10 qUSD) via UserOperation",
+          "hash": "0x45b5986d1771a1821ab06cc19a4dacfea2471153f9a9ec0716f729dad2b5d449",
+          "status": "success",
+          "block": 68153719,
+          "gasUsed": 1413225,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "215125522",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "8479565125522"
+        }
+      ]
+    },
+    {
+      "id": "W07",
+      "section": "wallet",
+      "name": "ERC-20 approval (25 qUSD to recipient) via UserOperation",
+      "expected": "UserOperation succeeds (ML-DSA-44 validated on-chain) and state changes",
+      "observed": "tx 0x4cc0628ccaf4f4b77b76184143d7c3cb60fc1677e7b3bf31041718a320cf6f98 status success, userOp success=true, handleOps gas 1408011, userOp gas 1471776; allowance 25000000",
+      "pass": true,
+      "txs": [
+        {
+          "label": "ERC-20 approval (25 qUSD to recipient) via UserOperation",
+          "hash": "0x4cc0628ccaf4f4b77b76184143d7c3cb60fc1677e7b3bf31041718a320cf6f98",
+          "status": "success",
+          "block": 68153737,
+          "gasUsed": 1408011,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "215125522",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "8448281125522"
+        }
+      ]
+    },
+    {
+      "id": "W08",
+      "section": "wallet",
+      "name": "Contract interaction (call qUSD.mint on a third-party contract) via UserOperation",
+      "expected": "UserOperation succeeds (ML-DSA-44 validated on-chain) and state changes",
+      "observed": "tx 0xefab0889dd1a13f49bc7b8213677617c61042891797461c53f990c2eb6a200bc status success, userOp success=true, handleOps gas 1397147, userOp gas 1462002; wallet qUSD +7000000",
+      "pass": true,
+      "txs": [
+        {
+          "label": "Contract interaction (call qUSD.mint on a third-party contract) via UserOperation",
+          "hash": "0xefab0889dd1a13f49bc7b8213677617c61042891797461c53f990c2eb6a200bc",
+          "status": "success",
+          "block": 68153758,
+          "gasUsed": 1397147,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "205661969",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "8383087661969"
+        }
+      ]
+    },
+    {
+      "id": "W09",
+      "section": "wallet",
+      "name": "Batch of 3 calls (native + qUSD + qETH transfers) in one UserOperation",
+      "expected": "UserOperation succeeds (ML-DSA-44 validated on-chain) and state changes",
+      "observed": "tx 0x1e71d1e636a947f22bb2be6db5885fccff2cb4d745e7f7a1a0350ff3648f096a status success, userOp success=true, handleOps gas 1444139, userOp gas 1511469; recipient +10000000000000 / +1000000 / +1000000000000000",
+      "pass": true,
+      "txs": [
+        {
+          "label": "Batch of 3 calls (native + qUSD + qETH transfers) in one UserOperation",
+          "hash": "0x1e71d1e636a947f22bb2be6db5885fccff2cb4d745e7f7a1a0350ff3648f096a",
+          "status": "success",
+          "block": 68153778,
+          "gasUsed": 1444139,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "213571787",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "8665047571787"
+        }
+      ]
+    },
+    {
+      "id": "W10",
+      "section": "wallet",
+      "name": "EIP-1271 isValidSignature on the deployed wallet (eth_call; not a transaction)",
+      "expected": "magic 0x1626ba7e for valid; 0xffffffff for other hash / tampered signature",
+      "observed": "valid=0x1626ba7e, otherHash=0xffffffff, tampered=0xffffffff, call gas 1341806",
+      "pass": true,
+      "txs": []
+    },
+    {
+      "id": "W11",
+      "section": "wallet",
+      "name": "Invalid ML-DSA signature (one hex digit of the signature changed)",
+      "expected": "handleOps reverts with AA24 signature error; nothing executes",
+      "observed": "tx 0x144116fae98f56a621b7b08b4f0d6f7e541c0b01de127319ceb90316d401009b status reverted gasUsed 1368154; simulation: FailedOp(0, AA24 signature error); wallet/recipient balances unchanged: true",
+      "pass": true,
+      "txs": [
+        {
+          "label": "Invalid ML-DSA signature (one hex digit of the signature changed)",
+          "hash": "0x144116fae98f56a621b7b08b4f0d6f7e541c0b01de127319ceb90316d401009b",
+          "status": "reverted",
+          "block": 68153811,
+          "gasUsed": 1368154,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "196209127",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "8209120209127"
+        }
+      ]
+    },
+    {
+      "id": "W12",
+      "section": "wallet",
+      "name": "Modified UserOperation (callData changed after signing)",
+      "expected": "handleOps reverts with AA24 signature error; nothing executes",
+      "observed": "tx 0x0601851610721d40ec17a5d503e45ffc33f4663281180b56406aa1f849fa47e1 status reverted gasUsed 1368166; simulation: FailedOp(0, AA24 signature error); wallet/recipient balances unchanged: true",
+      "pass": true,
+      "txs": [
+        {
+          "label": "Modified UserOperation (callData changed after signing)",
+          "hash": "0x0601851610721d40ec17a5d503e45ffc33f4663281180b56406aa1f849fa47e1",
+          "status": "reverted",
+          "block": 68153828,
+          "gasUsed": 1368166,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "196279908",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "8209192279908"
+        }
+      ]
+    },
+    {
+      "id": "W13",
+      "section": "wallet",
+      "name": "Modified UserOperation (gas fees changed after signing)",
+      "expected": "handleOps reverts with AA24 signature error; nothing executes",
+      "observed": "tx 0x972a76fbcd61bc49a9a406dfd07fe01b7cd743dc064aaf449f1cc4444dacefad status reverted gasUsed 1368154; simulation: FailedOp(0, AA24 signature error); wallet/recipient balances unchanged: true",
+      "pass": true,
+      "txs": [
+        {
+          "label": "Modified UserOperation (gas fees changed after signing)",
+          "hash": "0x972a76fbcd61bc49a9a406dfd07fe01b7cd743dc064aaf449f1cc4444dacefad",
+          "status": "reverted",
+          "block": 68153847,
+          "gasUsed": 1368154,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "196209127",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "8209120209127"
+        }
+      ]
+    },
+    {
+      "id": "W14",
+      "section": "wallet",
+      "name": "Replay of an already executed UserOperation",
+      "expected": "handleOps reverts with AA25 invalid account nonce; nothing executes",
+      "observed": "tx 0x1846ab5557e7f1c446653af3936113efa4faf1306d885a192e8d154d6d9c3115 status reverted gasUsed 1369919; simulation: FailedOp(0, AA25 invalid account nonce); wallet/recipient balances unchanged: true",
+      "pass": true,
+      "txs": [
+        {
+          "label": "Replay of an already executed UserOperation",
+          "hash": "0x1846ab5557e7f1c446653af3936113efa4faf1306d885a192e8d154d6d9c3115",
+          "status": "reverted",
+          "block": 68153864,
+          "gasUsed": 1369919,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "196350688",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "8219710350688"
+        }
+      ]
+    },
+    {
+      "id": "W15",
+      "section": "wallet",
+      "name": "Valid ML-DSA signature from the WRONG key (fee-admin key)",
+      "expected": "handleOps reverts with AA24 signature error; nothing executes",
+      "observed": "tx 0x98dc0437a7562b157c3250b1bbdd08b491ce52f13d0e43d5bdddfb42a5d9ad6a status reverted gasUsed 1370339; simulation: FailedOp(0, AA24 signature error); wallet/recipient balances unchanged: true",
+      "pass": true,
+      "txs": [
+        {
+          "label": "Valid ML-DSA signature from the WRONG key (fee-admin key)",
+          "hash": "0x98dc0437a7562b157c3250b1bbdd08b491ce52f13d0e43d5bdddfb42a5d9ad6a",
+          "status": "reverted",
+          "block": 68153887,
+          "gasUsed": 1370339,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "190479629",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "8222224479629"
+        }
+      ]
+    },
+    {
+      "id": "W16",
+      "section": "wallet",
+      "name": "Expired UserOperation (validUntil in the past)",
+      "expected": "handleOps reverts with AA22 expired or not due; nothing executes",
+      "observed": "tx 0x3a075a32229bae3cdd1dc7c19da48bb24eecf11e0a8944bd7d254ad250b5d6d2 status reverted gasUsed 1366597; simulation: FailedOp(0, AA22 expired or not due); wallet/recipient balances unchanged: true",
+      "pass": true,
+      "txs": [
+        {
+          "label": "Expired UserOperation (validUntil in the past)",
+          "hash": "0x3a075a32229bae3cdd1dc7c19da48bb24eecf11e0a8944bd7d254ad250b5d6d2",
+          "status": "reverted",
+          "block": 68153910,
+          "gasUsed": 1366597,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "188905469",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "8199770905469"
+        }
+      ]
+    },
+    {
+      "id": "W17",
+      "section": "wallet",
+      "name": "Direct (non-EntryPoint) calls to execute() are impossible, including from the funded deployer ECDSA account",
+      "expected": "both transactions revert \"account: not from EntryPoint\"",
+      "observed": "submitter EOA: Error(account: not from EntryPoint) | deployer EOA (holds all test funds): Error(account: not from EntryPoint); txs 0x04e8fe3d95cae9eb06580b8baa0c5f57c263eaae2bc725f7e593be3e64a6bcd9 reverted, 0x125f78c51d6956ff15f01c893a26dd0e16fc2f2625201435b98510faeb8c898d reverted",
+      "pass": true,
+      "txs": [
+        {
+          "label": "direct execute() from submitter EOA",
+          "hash": "0x04e8fe3d95cae9eb06580b8baa0c5f57c263eaae2bc725f7e593be3e64a6bcd9",
+          "status": "reverted",
+          "block": 68153926,
+          "gasUsed": 23220,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "8287663",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x9d978dca3d0a62b209174c8710c1b07d58f929fe",
+          "contractAddress": null,
+          "feeWei": "139328287663"
+        },
+        {
+          "label": "direct execute() from deployer EOA (holds all test funds)",
+          "hash": "0x125f78c51d6956ff15f01c893a26dd0e16fc2f2625201435b98510faeb8c898d",
+          "status": "reverted",
+          "block": 68153937,
+          "gasUsed": 23220,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "8419634",
+          "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+          "to": "0x9d978dca3d0a62b209174c8710c1b07d58f929fe",
+          "contractAddress": null,
+          "feeWei": "139328419634"
+        }
+      ]
+    },
+    {
+      "id": "U01",
+      "section": "uniswap",
+      "name": "Initialize new v4 pool on the official PoolManager (hook constructor calls PoolManager.initialize)",
+      "expected": "pool initialised, dynamic-fee key, first fee 3000, hook flags BEFORE_INITIALIZE|AFTER_SWAP",
+      "observed": "deploy tx 0x944ed59c776db402171d89942079204b2e48ff0a0cca8c0d16fafeea8e6e552b block 68151431 gas 3766936; StateView.getSlot0: tick 203809, lpFee 3000; poolKey.fee=0x800000; hook flags 0x2040",
+      "pass": true,
+      "txs": [
+        {
+          "label": "deploy QuantumSwapGuardHook (Chainlink pool) + initialize pool",
+          "hash": "0x944ed59c776db402171d89942079204b2e48ff0a0cca8c0d16fafeea8e6e552b",
+          "status": "success",
+          "block": 68151431,
+          "gasUsed": 3766936,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "909890084",
+          "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+          "to": "0x4e59b44847b379578588920ca78fbf26c0b4956c",
+          "contractAddress": null,
+          "feeWei": "22602525890084"
+        }
+      ]
+    },
+    {
+      "id": "U02",
+      "section": "uniswap",
+      "name": "Add liquidity through the official PoolModifyLiquidityTest",
+      "expected": "pool liquidity +9e16",
+      "observed": "liquidity 10000000000000000 -> 100000000000000000; tx 0xeda3a5be85ae55a9cc4e3f8efff026b275604d7a7f67c1c8e0ed0697f02c2699 gas 162380",
+      "pass": true,
+      "txs": [
+        {
+          "label": "add liquidity +9e16 (official PoolModifyLiquidityTest)",
+          "hash": "0xeda3a5be85ae55a9cc4e3f8efff026b275604d7a7f67c1c8e0ed0697f02c2699",
+          "status": "success",
+          "block": 68154771,
+          "gasUsed": 162380,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "12833727",
+          "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+          "to": "0x37429cd17cb1454c34e7f50b09725202fd533039",
+          "contractAddress": null,
+          "feeWei": "974292833727"
+        }
+      ]
+    },
+    {
+      "id": "U03",
+      "section": "uniswap",
+      "name": "Remove liquidity (positions are never gated by the hook)",
+      "expected": "liquidity restored; tokens returned to the LP",
+      "observed": "liquidity 101000000000000000 -> 100000000000000000; LP received 37546120094 qUSD units and 26633910440756167654 qETH wei; add tx 0xc41198ebcdbd333c8033fd365fc3571ffdc50d8a55a1fd0d4a0bbc3b40ef1f5a, remove tx 0xfb7f58dfe1a3b9d6a73195a67f9acb4dcd52033deee5405b9edee372306533e8 gas 128692",
+      "pass": true,
+      "txs": [
+        {
+          "label": "add liquidity +1e15 (temporary position, salt 3)",
+          "hash": "0xc41198ebcdbd333c8033fd365fc3571ffdc50d8a55a1fd0d4a0bbc3b40ef1f5a",
+          "status": "success",
+          "block": 68154781,
+          "gasUsed": 162380,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "12531174",
+          "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+          "to": "0x37429cd17cb1454c34e7f50b09725202fd533039",
+          "contractAddress": null,
+          "feeWei": "974292531174"
+        },
+        {
+          "label": "remove liquidity -1e15 (salt 3)",
+          "hash": "0xfb7f58dfe1a3b9d6a73195a67f9acb4dcd52033deee5405b9edee372306533e8",
+          "status": "success",
+          "block": 68154794,
+          "gasUsed": 128692,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "12470664",
+          "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+          "to": "0x37429cd17cb1454c34e7f50b09725202fd533039",
+          "contractAddress": null,
+          "feeWei": "772164470664"
+        }
+      ]
+    },
+    {
+      "id": "T100",
+      "section": "threshold",
+      "name": "$100 swap (below) executes WITHOUT a trade signature",
+      "expected": "swap executes; no trade authorisation consumed",
+      "observed": "input 100018893 qUSD units, oracle value 99.9999994311123 USD (status OK), tx 0xedb7de334155114cdc4b6eceb230e83ef9abde1e607dec04c1b64dfc6d2c56e3 (success), userOp success=true, handleOps gas 1523175; wallet -100018893 qUSD, +70735191925879548 qETH wei, PoolManager +100018893, tradeNonce 0->0, oracle answer unchanged during test: true",
+      "pass": true,
+      "txs": [
+        {
+          "label": "$100 exact-input swap, no trade signature",
+          "hash": "0xedb7de334155114cdc4b6eceb230e83ef9abde1e607dec04c1b64dfc6d2c56e3",
+          "status": "success",
+          "block": 68154832,
+          "gasUsed": 1523175,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "174637580",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "9139224637580"
+        }
+      ]
+    },
+    {
+      "id": "T9999",
+      "section": "threshold",
+      "name": "$9999 swap (below) executes WITHOUT a trade signature",
+      "expected": "swap executes; no trade authorisation consumed",
+      "observed": "input 10000889167 qUSD units, oracle value 9998.999999036354 USD (status OK), tx 0x02d45e15307c308b4b41352009e4766d47083dc709e9656641b634ea59aa6ec3 (success), userOp success=true, handleOps gas 1506562; wallet -10000889167 qUSD, +7053891981738669172 qETH wei, PoolManager +10000889167, tradeNonce 0->0, oracle answer unchanged during test: true",
+      "pass": true,
+      "txs": [
+        {
+          "label": "$9999 exact-input swap, no trade signature",
+          "hash": "0x02d45e15307c308b4b41352009e4766d47083dc709e9656641b634ea59aa6ec3",
+          "status": "success",
+          "block": 68154883,
+          "gasUsed": 1506562,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "174696717",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "9039546696717"
+        }
+      ]
+    },
+    {
+      "id": "T10000",
+      "section": "threshold",
+      "name": "$10000 swap (exactly at the threshold) executes WITHOUT a trade signature",
+      "expected": "swap executes; no trade authorisation consumed",
+      "observed": "input 10001889356 qUSD units, oracle value 9999.999999100652 USD (status OK), tx 0x31df6557e0a8a67f3901e883a2d001ae513dea166374e982f849aaac6de81f4a (success), userOp success=true, handleOps gas 1506579; wallet -10001889356 qUSD, +7017325628508697355 qETH wei, PoolManager +10001889356, tradeNonce 0->0, oracle answer unchanged during test: true",
+      "pass": true,
+      "txs": [
+        {
+          "label": "$10000 exact-input swap, no trade signature",
+          "hash": "0x31df6557e0a8a67f3901e883a2d001ae513dea166374e982f849aaac6de81f4a",
+          "status": "success",
+          "block": 68154934,
+          "gasUsed": 1506579,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "167586235",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "9039641586235"
+        }
+      ]
+    },
+    {
+      "id": "T10001-unsigned",
+      "section": "threshold",
+      "name": "$10001 swap WITHOUT trade signature is rejected atomically",
+      "expected": "TradeAuthorizationRequired; no tokens move, approval rolled back, trade nonce unchanged",
+      "observed": "oracle value 10001.00000016476 USD; tx 0xd673fd67135be9b3eb06bb431f5a1efe961993977d09bc98a27841ea77d2e8a4 (success), userOp success=false, handleOps gas 1490947; Wrapped(hook call 0xb47b2fb1: TradeAuthorizationRequired(0x9d978dcA3d0a62B209174c8710C1B07D58f929Fe, 10002889546, 10001000000164760600000, 0)); state unchanged (balances, PoolManager, allowance, pool price, nonce): true",
+      "pass": true,
+      "txs": [
+        {
+          "label": "$10001 exact-input swap, NO trade signature (must be rejected)",
+          "hash": "0xd673fd67135be9b3eb06bb431f5a1efe961993977d09bc98a27841ea77d2e8a4",
+          "status": "success",
+          "block": 68154983,
+          "gasUsed": 1490947,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "170328421",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "8945852328421"
+        }
+      ]
+    },
+    {
+      "id": "T10001-signed",
+      "section": "threshold",
+      "name": "$10001 swap WITH valid ML-DSA-44 trade signature executes",
+      "expected": "swap executes, trade nonce +1",
+      "observed": "tx 0x8c285146ae00f99d36672c3361f7eaa9a299f184c5c826a8924e3c6e67eeb0e6 (success), userOp success=true, handleOps gas 2974666; wallet -10002889546 qUSD, +6981042769177083970 qETH wei; tradeNonce 0->1",
+      "pass": true,
+      "txs": [
+        {
+          "label": "$10001 exact-input swap WITH ML-DSA-44 trade signature",
+          "hash": "0x8c285146ae00f99d36672c3361f7eaa9a299f184c5c826a8924e3c6e67eeb0e6",
+          "status": "success",
+          "block": 68155015,
+          "gasUsed": 2974666,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "307055216",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "17848303055216"
+        }
+      ]
+    },
+    {
+      "id": "T15000-unsigned",
+      "section": "threshold",
+      "name": "$15000 swap WITHOUT trade signature is rejected atomically",
+      "expected": "TradeAuthorizationRequired; no tokens move, approval rolled back, trade nonce unchanged",
+      "observed": "oracle value 15000.0000006506 USD; tx 0x5fa7f68b3c49aacb39125897d6414c59a73c55612e5b5af4fefdaa658bdf48aa (success), userOp success=false, handleOps gas 1490540; Wrapped(hook call 0xb47b2fb1: TradeAuthorizationRequired(0x9d978dcA3d0a62B209174c8710C1B07D58f929Fe, 15002834036, 15000000000650599600000, 0)); state unchanged (balances, PoolManager, allowance, pool price, nonce): true",
+      "pass": true,
+      "txs": [
+        {
+          "label": "$15000 exact-input swap, NO trade signature (must be rejected)",
+          "hash": "0x5fa7f68b3c49aacb39125897d6414c59a73c55612e5b5af4fefdaa658bdf48aa",
+          "status": "success",
+          "block": 68155063,
+          "gasUsed": 1490540,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "165339773",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "8943405339773"
+        }
+      ]
+    },
+    {
+      "id": "T15000-signed",
+      "section": "threshold",
+      "name": "$15000 swap WITH valid ML-DSA-44 trade signature executes",
+      "expected": "swap executes, trade nonce +1",
+      "observed": "tx 0xbbbc27a851dcedffa5c4b9a4d6ecc2b0999bc16a16dc066103b15035aefae768 (success), userOp success=true, handleOps gas 2956821; wallet -15002834036 qUSD, +10401815553435149012 qETH wei; tradeNonce 1->2",
+      "pass": true,
+      "txs": [
+        {
+          "label": "$15000 exact-input swap WITH ML-DSA-44 trade signature",
+          "hash": "0xbbbc27a851dcedffa5c4b9a4d6ecc2b0999bc16a16dc066103b15035aefae768",
+          "status": "success",
+          "block": 68155096,
+          "gasUsed": 2956821,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "294195158",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "17741220195158"
+        }
+      ]
+    },
+    {
+      "id": "T50000-unsigned",
+      "section": "threshold",
+      "name": "$50000 swap WITHOUT trade signature is rejected atomically",
+      "expected": "TradeAuthorizationRequired; no tokens move, approval rolled back, trade nonce unchanged",
+      "observed": "oracle value 50000.00000050232 USD; tx 0x869f3da24a485cd2f05e7ac50cfb1a7982f78203cbe8bd766bed9b2b5771c354 (success), userOp success=false, handleOps gas 1490634; Wrapped(hook call 0xb47b2fb1: TradeAuthorizationRequired(0x9d978dcA3d0a62B209174c8710C1B07D58f929Fe, 50009446785, 50000000000502313500000, 0)); state unchanged (balances, PoolManager, allowance, pool price, nonce): true",
+      "pass": true,
+      "txs": [
+        {
+          "label": "$50000 exact-input swap, NO trade signature (must be rejected)",
+          "hash": "0x869f3da24a485cd2f05e7ac50cfb1a7982f78203cbe8bd766bed9b2b5771c354",
+          "status": "success",
+          "block": 68155156,
+          "gasUsed": 1490634,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "160289667",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "8943964289667"
+        }
+      ]
+    },
+    {
+      "id": "T50000-signed",
+      "section": "threshold",
+      "name": "$50000 swap WITH valid ML-DSA-44 trade signature executes",
+      "expected": "swap executes, trade nonce +1",
+      "observed": "tx 0x9bfbc731fa90311b703780ea31d22a9898e2f745e2c8ddde6e3d122dfb031123 (success), userOp success=true, handleOps gas 2955614; wallet -50009446785 qUSD, +34088896616801512705 qETH wei; tradeNonce 2->3",
+      "pass": true,
+      "txs": [
+        {
+          "label": "$50000 exact-input swap WITH ML-DSA-44 trade signature",
+          "hash": "0x9bfbc731fa90311b703780ea31d22a9898e2f745e2c8ddde6e3d122dfb031123",
+          "status": "success",
+          "block": 68155205,
+          "gasUsed": 2955614,
+          "effectiveGasPrice": "6001718",
+          "l1Fee": "325577300",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "17739087322152"
+        }
+      ]
+    },
+    {
+      "id": "X01",
+      "section": "threshold",
+      "name": "Exact-output swap below $10,000 executes without a trade signature",
+      "expected": "exactly 3 qETH received; input valued from the actual swap delta",
+      "observed": "tx 0x242faad2a58fbe34fa20a0e80892eb6734b195e32603b3098cb5edef330e97b1 (success), userOp success=true, handleOps gas 1525551; actual input 4463998879 qUSD units (4463.155629611757 USD), received 3000000000000000000 qETH wei (requested 3000000000000000000); user max-input 20000000000",
+      "pass": true,
+      "txs": [
+        {
+          "label": "exact-OUTPUT swap, 3 qETH out, below threshold",
+          "hash": "0x242faad2a58fbe34fa20a0e80892eb6734b195e32603b3098cb5edef330e97b1",
+          "status": "success",
+          "block": 68155257,
+          "gasUsed": 1525551,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "182010767",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "9153488010767"
+        }
+      ]
+    },
+    {
+      "id": "X02-unsigned",
+      "section": "threshold",
+      "name": "Exact-output swap above $10,000 (valued by ACTUAL input, not the max-input the user supplied) is rejected without a signature",
+      "expected": "TradeAuthorizationRequired reporting the actual input; atomic",
+      "observed": "simulation: Wrapped(hook call 0xb47b2fb1: TradeAuthorizationRequired(0x9d978dcA3d0a62B209174c8710C1B07D58f929Fe, 11954617512, 11952359284751983200000, 0)); actual input 11954617512 (11952.359284751983 USD) vs user max-input 30000000000; tx 0x3876addcb4047e3fc3ecfa8f39882516f820fc83d8d3789f1043beb62c050e98 (success), userOp success=false, handleOps gas 1473219; state unchanged: true",
+      "pass": true,
+      "txs": [
+        {
+          "label": "exact-OUTPUT swap 8 qETH out, NO trade signature (must be rejected)",
+          "hash": "0x3876addcb4047e3fc3ecfa8f39882516f820fc83d8d3789f1043beb62c050e98",
+          "status": "success",
+          "block": 68155305,
+          "gasUsed": 1473219,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "182566414",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "8839496566414"
+        }
+      ]
+    },
+    {
+      "id": "X02-wrongamount",
+      "section": "threshold",
+      "name": "Exact-output: a trade signature over the max input (not the actual input) is rejected",
+      "expected": "InvalidTradeSignature; atomic",
+      "observed": "tx 0xce890fdd98a8f52960e94c334e83fdb12202c10f2c9961205657eae0cb917dbf (success), userOp success=false, handleOps gas 2916575; Wrapped(hook call 0xb47b2fb1: InvalidTradeSignature()); state unchanged: true",
+      "pass": true,
+      "txs": [
+        {
+          "label": "exact-OUTPUT swap, signature commits to the max input (must be rejected)",
+          "hash": "0xce890fdd98a8f52960e94c334e83fdb12202c10f2c9961205657eae0cb917dbf",
+          "status": "success",
+          "block": 68155335,
+          "gasUsed": 2916575,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "360223772",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "17499810223772"
+        }
+      ]
+    },
+    {
+      "id": "X02-signed",
+      "section": "threshold",
+      "name": "Exact-output swap above $10,000 with a trade signature over the actual input executes",
+      "expected": "exactly 8 qETH received",
+      "observed": "tx 0x256660731766c4723f7861b9cc28e2b4d7a240ee3a1aa1130af2cc267451fe46 (success), userOp success=true, handleOps gas 2957559; input 11954617512, received 8000000000000000000 qETH wei (requested 8000000000000000000); tradeNonce 3->4",
+      "pass": true,
+      "txs": [
+        {
+          "label": "exact-OUTPUT swap 8 qETH out WITH trade signature over the actual input",
+          "hash": "0x256660731766c4723f7861b9cc28e2b4d7a240ee3a1aa1130af2cc267451fe46",
+          "status": "success",
+          "block": 68155366,
+          "gasUsed": 2957559,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "359501629",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "17745713501629"
+        }
+      ]
+    },
+    {
+      "id": "N01",
+      "section": "threshold",
+      "name": "$15,000 swap with an INVALID (tampered) trade signature",
+      "expected": "InvalidTradeSignature; atomic",
+      "observed": "tx 0x0fe11225487ce6592aec7b8b1bd2c2b5dea51dac868f3a82dd408ce6f9db88bb (success), userOp success=false, handleOps gas 2918125; Wrapped(hook call 0xb47b2fb1: InvalidTradeSignature()); state unchanged: true",
+      "pass": true,
+      "txs": [
+        {
+          "label": "$15,000 swap with an INVALID (tampered) trade signature",
+          "hash": "0x0fe11225487ce6592aec7b8b1bd2c2b5dea51dac868f3a82dd408ce6f9db88bb",
+          "status": "success",
+          "block": 68155414,
+          "gasUsed": 2918125,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "360355071",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "17509110355071"
+        }
+      ]
+    },
+    {
+      "id": "N02",
+      "section": "threshold",
+      "name": "$15,000 swap with an EXPIRED trade signature",
+      "expected": "TradeAuthorizationExpired; atomic",
+      "observed": "tx 0xd3aa264de0efc5587e29cca7a6f191a6500793e92f5f0454e0f6c94eb7c5bf0f (success), userOp success=false, handleOps gas 1524932; Wrapped(hook call 0xb47b2fb1: TradeAuthorizationExpired()); state unchanged: true",
+      "pass": true,
+      "txs": [
+        {
+          "label": "$15,000 swap with an EXPIRED trade signature",
+          "hash": "0xd3aa264de0efc5587e29cca7a6f191a6500793e92f5f0454e0f6c94eb7c5bf0f",
+          "status": "success",
+          "block": 68155460,
+          "gasUsed": 1524932,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "370893119",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "9149962893119"
+        }
+      ]
+    },
+    {
+      "id": "N03",
+      "section": "threshold",
+      "name": "$15,000 swap with a trade signature for the WRONG ACCOUNT",
+      "expected": "InvalidTradeSignature; atomic",
+      "observed": "tx 0x56118f791470dab338d1fb20a0bcd396c1ec08d8cd230de4993189b23281b780 (success), userOp success=false, handleOps gas 2914802; Wrapped(hook call 0xb47b2fb1: InvalidTradeSignature()); state unchanged: true",
+      "pass": true,
+      "txs": [
+        {
+          "label": "$15,000 swap with a trade signature for the WRONG ACCOUNT",
+          "hash": "0x56118f791470dab338d1fb20a0bcd396c1ec08d8cd230de4993189b23281b780",
+          "status": "success",
+          "block": 68155508,
+          "gasUsed": 2914802,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "385768417",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "17489197768417"
+        }
+      ]
+    },
+    {
+      "id": "N04",
+      "section": "threshold",
+      "name": "$15,000 swap with a trade signature for the WRONG POOL (the oracle-fault pool's real pool id)",
+      "expected": "InvalidTradeSignature; atomic",
+      "observed": "tx 0xb3c2020ede32f31d3aba628f4b7239a25aa9485e969b7657db9c500a60c6551e (success), userOp success=false, handleOps gas 2914217; Wrapped(hook call 0xb47b2fb1: InvalidTradeSignature()); state unchanged: true",
+      "pass": true,
+      "txs": [
+        {
+          "label": "$15,000 swap with a trade signature for the WRONG POOL (the oracle-fault pool's real pool id)",
+          "hash": "0xb3c2020ede32f31d3aba628f4b7239a25aa9485e969b7657db9c500a60c6551e",
+          "status": "success",
+          "block": 68155556,
+          "gasUsed": 2914217,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "363846879",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "17485665846879"
+        }
+      ]
+    },
+    {
+      "id": "N05",
+      "section": "threshold",
+      "name": "$15,000 swap with a trade signature for the WRONG RECIPIENT",
+      "expected": "InvalidTradeSignature; atomic",
+      "observed": "tx 0x9b188088520008cf12ee6e80007f6c42853f4d6dc01acdb1a2bb98d0f15c173b (success), userOp success=false, handleOps gas 2913650; Wrapped(hook call 0xb47b2fb1: InvalidTradeSignature()); state unchanged: true",
+      "pass": true,
+      "txs": [
+        {
+          "label": "$15,000 swap with a trade signature for the WRONG RECIPIENT",
+          "hash": "0x9b188088520008cf12ee6e80007f6c42853f4d6dc01acdb1a2bb98d0f15c173b",
+          "status": "success",
+          "block": 68155602,
+          "gasUsed": 2913650,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "363247471",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "17482263247471"
+        }
+      ]
+    },
+    {
+      "id": "N06",
+      "section": "threshold",
+      "name": "$15,000 swap with a trade signature for the WRONG ROUTER",
+      "expected": "InvalidTradeSignature; atomic",
+      "observed": "tx 0xfa9adb43d137506104e7341cbf63000a4d1cc021f774663231a5ebc33586c29c (success), userOp success=false, handleOps gas 2912979; Wrapped(hook call 0xb47b2fb1: InvalidTradeSignature()); state unchanged: true",
+      "pass": true,
+      "txs": [
+        {
+          "label": "$15,000 swap with a trade signature for the WRONG ROUTER",
+          "hash": "0xfa9adb43d137506104e7341cbf63000a4d1cc021f774663231a5ebc33586c29c",
+          "status": "success",
+          "block": 68155650,
+          "gasUsed": 2912979,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "379922828",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "17478253922828"
+        }
+      ]
+    },
+    {
+      "id": "N07",
+      "section": "threshold",
+      "name": "$15,000 swap with a trade signature for the WRONG CHAIN (Ethereum Sepolia id)",
+      "expected": "InvalidTradeSignature; atomic",
+      "observed": "tx 0x6c9792a8276d6f5a9b97850f6d7671ad09c91b9e1e0a48470a3bfb4d6d635f3d (success), userOp success=false, handleOps gas 2915895; Wrapped(hook call 0xb47b2fb1: InvalidTradeSignature()); state unchanged: true",
+      "pass": true,
+      "txs": [
+        {
+          "label": "$15,000 swap with a trade signature for the WRONG CHAIN (Ethereum Sepolia id)",
+          "hash": "0x6c9792a8276d6f5a9b97850f6d7671ad09c91b9e1e0a48470a3bfb4d6d635f3d",
+          "status": "success",
+          "block": 68155696,
+          "gasUsed": 2915895,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "366123929",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "17495736123929"
+        }
+      ]
+    },
+    {
+      "id": "N08",
+      "section": "threshold",
+      "name": "$15,000 swap with a trade signature for the WRONG HOOK address",
+      "expected": "InvalidTradeSignature; atomic",
+      "observed": "tx 0x2925727d20eaf933844329416ea696250d4bb54aaf8c287a733457995ab07562 (success), userOp success=false, handleOps gas 2916719; Wrapped(hook call 0xb47b2fb1: InvalidTradeSignature()); state unchanged: true",
+      "pass": true,
+      "txs": [
+        {
+          "label": "$15,000 swap with a trade signature for the WRONG HOOK address",
+          "hash": "0x2925727d20eaf933844329416ea696250d4bb54aaf8c287a733457995ab07562",
+          "status": "success",
+          "block": 68155739,
+          "gasUsed": 2916719,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "400182961",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "17500714182961"
+        }
+      ]
+    },
+    {
+      "id": "N09",
+      "section": "threshold",
+      "name": "REPLAY of a previously used $15,000 trade signature",
+      "expected": "InvalidTradeNonce; atomic",
+      "observed": "tx 0x14f13b7a9b4a8346e5630a33c886e925a3b89db9bd1f611f29d876ffaa8beaac (success), userOp success=false, handleOps gas 1528486; Wrapped(hook call 0xb47b2fb1: InvalidTradeNonce(4, 1)); state unchanged: true",
+      "pass": true,
+      "txs": [
+        {
+          "label": "REPLAY of a previously used $15,000 trade signature",
+          "hash": "0x14f13b7a9b4a8346e5630a33c886e925a3b89db9bd1f611f29d876ffaa8beaac",
+          "status": "success",
+          "block": 68155784,
+          "gasUsed": 1528486,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "400182961",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "9171316182961"
+        }
+      ]
+    },
+    {
+      "id": "R01",
+      "section": "threshold",
+      "name": "Small swap via the official PoolSwapTest router (not our trusted router) still works",
+      "expected": "success (<= $10,000 needs no authorisation)",
+      "observed": "tx 0x60f73ec7422de87896457c097a480d5f4398db7fc78dd71ad5b2b405d796b2d9 success gas 148582",
+      "pass": true,
+      "txs": [
+        {
+          "label": "approve qUSD to official PoolSwapTest",
+          "hash": "0x27e9b1b0d4422bc7a86268b2ff075ce0ae76cf986a1bf6d43497cb0757973427",
+          "status": "success",
+          "block": 68155811,
+          "gasUsed": 45831,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "8732999",
+          "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+          "to": "0x6d3956f387320856b2652433cea18f14f71a0f30",
+          "contractAddress": null,
+          "feeWei": "274994732999"
+        },
+        {
+          "label": "$50 swap through the official PoolSwapTest (allowed)",
+          "hash": "0x60f73ec7422de87896457c097a480d5f4398db7fc78dd71ad5b2b405d796b2d9",
+          "status": "success",
+          "block": 68155820,
+          "gasUsed": 148582,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "14470833",
+          "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+          "to": "0x8b5bcc363dde2614281ad875bad385e0a785d3b9",
+          "contractAddress": null,
+          "feeWei": "891506470833"
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "section": "threshold",
+      "name": "$15,000 swap through a router that cannot attest the account (official PoolSwapTest) is rejected",
+      "expected": "LargeSwapRequiresTrustedRouter",
+      "observed": "tx 0xac512df11ff35c9141a5b82295da1d044b93a10d62939f7b121952aab3ed0d66 reverted; Wrapped(hook call 0xb47b2fb1: LargeSwapRequiresTrustedRouter(0x8B5bcC363ddE2614281aD875bad385E0A785D3B9, 15002834036, 15000000000650599600000, 0))",
+      "pass": true,
+      "txs": [
+        {
+          "label": "$15,000 swap via the untrusted official router (must be rejected)",
+          "hash": "0xac512df11ff35c9141a5b82295da1d044b93a10d62939f7b121952aab3ed0d66",
+          "status": "reverted",
+          "block": 68155830,
+          "gasUsed": 107971,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "14616936",
+          "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+          "to": "0x8b5bcc363dde2614281ad875bad385e0a785d3b9",
+          "contractAddress": null,
+          "feeWei": "647840616936"
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "section": "threshold",
+      "name": "$15,000 swap by an EOA (not a factory-registered wallet) through the trusted router is rejected (UnknownAccount)",
+      "expected": "UnknownAccount(deployer)",
+      "observed": "tx 0xf29dbc87be660ed4c977f56b63b49d07931b7e76407f9a756e66372e056873cf reverted; Wrapped(hook call 0xb47b2fb1: UnknownAccount(0xb585f8e096e17dFB1f0B20FA0F9eC9Da4b2646A3))",
+      "pass": true,
+      "txs": [
+        {
+          "label": "$15,000 swap by an EOA (not a registered MLDSAAccount) via the trusted router",
+          "hash": "0xf29dbc87be660ed4c977f56b63b49d07931b7e76407f9a756e66372e056873cf",
+          "status": "reverted",
+          "block": 68155850,
+          "gasUsed": 138001,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "200021743",
+          "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+          "to": "0x8f7e32c504ad37c5ce177de67aaf609fcab26626",
+          "contractAddress": null,
+          "feeWei": "828206021743"
+        }
+      ]
+    },
+    {
+      "id": "F01",
+      "section": "fee",
+      "name": "Valid ML-DSA-44 fee update (existing QuantumGuard mechanism) changes the LP fee on the new pool",
+      "expected": "fee 3000 -> 3500 in the official PoolManager (StateView)",
+      "observed": "tx 0x9c06af0c0746c9ca7d613b14cf73c582da110d2ed2c9a12b39a5aa1e8763638e success gas 1413957; StateView lpFee 3000 -> 3500; hook nonce 0 -> 1",
+      "pass": true,
+      "txs": [
+        {
+          "label": "updateFee 3000->3500 with ML-DSA-44 signature",
+          "hash": "0x9c06af0c0746c9ca7d613b14cf73c582da110d2ed2c9a12b39a5aa1e8763638e",
+          "status": "success",
+          "block": 68155862,
+          "gasUsed": 1413957,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "187305914",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0xd9df5a70a9de1cb3d60d5c8c8cbcf00d5c4fa040",
+          "contractAddress": null,
+          "feeWei": "8483929305914"
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "section": "fee",
+      "name": "Fee update with an INVALID (tampered) ML-DSA signature is rejected",
+      "expected": "InvalidSignature; fee unchanged",
+      "observed": "tx 0x3d81d7c45b974abefc5cd23a14e4773aaecaaabea68137a06618422141f245e6 reverted; InvalidSignature(); fee still 3500",
+      "pass": true,
+      "txs": [
+        {
+          "label": "Fee update with an INVALID (tampered) ML-DSA signature is rejected",
+          "hash": "0x3d81d7c45b974abefc5cd23a14e4773aaecaaabea68137a06618422141f245e6",
+          "status": "reverted",
+          "block": 68156203,
+          "gasUsed": 1382071,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "188386827",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0xd9df5a70a9de1cb3d60d5c8c8cbcf00d5c4fa040",
+          "contractAddress": null,
+          "feeWei": "8292614386827"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "section": "fee",
+      "name": "REPLAY of the accepted fee update is rejected",
+      "expected": "InvalidNonce; fee unchanged",
+      "observed": "tx 0xa77cd2ecd3493ab30898f06898e77fc50eb2b900dec566cc06c9fe287203fa65 reverted; InvalidNonce(); fee still 3500",
+      "pass": true,
+      "txs": [
+        {
+          "label": "REPLAY of the accepted fee update is rejected",
+          "hash": "0xa77cd2ecd3493ab30898f06898e77fc50eb2b900dec566cc06c9fe287203fa65",
+          "status": "reverted",
+          "block": 68156214,
+          "gasUsed": 119380,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "188677874",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0xd9df5a70a9de1cb3d60d5c8c8cbcf00d5c4fa040",
+          "contractAddress": null,
+          "feeWei": "716468677874"
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "section": "fee",
+      "name": "Valid signature submitted with a MODIFIED fee is rejected",
+      "expected": "InvalidSignature; fee unchanged",
+      "observed": "tx 0xa6f7398cc9332293a43a4040f16ed6729e4ce68a1acd52a9a515510c8c107261 reverted; InvalidSignature(); fee still 3500",
+      "pass": true,
+      "txs": [
+        {
+          "label": "Valid signature submitted with a MODIFIED fee is rejected",
+          "hash": "0xa6f7398cc9332293a43a4040f16ed6729e4ce68a1acd52a9a515510c8c107261",
+          "status": "reverted",
+          "block": 68156225,
+          "gasUsed": 1381641,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "189771781",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0xd9df5a70a9de1cb3d60d5c8c8cbcf00d5c4fa040",
+          "contractAddress": null,
+          "feeWei": "8290035771781"
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "section": "fee",
+      "name": "Signature made for the ORIGINAL QuantumGuardHook (same admin key) is rejected on the new hook",
+      "expected": "InvalidSignature; fee unchanged",
+      "observed": "tx 0x9101f6ead0a0b4bf6bfc41cd23040bfb0efc8fd5162780ae5f7f107b9badeb0d reverted; InvalidSignature(); fee still 3500",
+      "pass": true,
+      "txs": [
+        {
+          "label": "Signature made for the ORIGINAL QuantumGuardHook (same admin key) is rejected on the new hook",
+          "hash": "0x9101f6ead0a0b4bf6bfc41cd23040bfb0efc8fd5162780ae5f7f107b9badeb0d",
+          "status": "reverted",
+          "block": 68156236,
+          "gasUsed": 1383376,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "190431196",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0xd9df5a70a9de1cb3d60d5c8c8cbcf00d5c4fa040",
+          "contractAddress": null,
+          "feeWei": "8300446431196"
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "section": "fee",
+      "name": "EXPIRED fee-update signature is rejected",
+      "expected": "SignatureExpired; fee unchanged",
+      "observed": "tx 0xc6ea9a37937cf140e4b6c091038fd7b6cd3f64e20399bf0d79412075646411e5 reverted; SignatureExpired(); fee still 3500",
+      "pass": true,
+      "txs": [
+        {
+          "label": "EXPIRED fee-update signature is rejected",
+          "hash": "0xc6ea9a37937cf140e4b6c091038fd7b6cd3f64e20399bf0d79412075646411e5",
+          "status": "reverted",
+          "block": 68156247,
+          "gasUsed": 119590,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "190870807",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0xd9df5a70a9de1cb3d60d5c8c8cbcf00d5c4fa040",
+          "contractAddress": null,
+          "feeWei": "717730870807"
+        }
+      ]
+    },
+    {
+      "id": "O00",
+      "section": "oracle",
+      "name": "[test feed] Healthy feed: $100 swap executes without a trade signature",
+      "expected": "success",
+      "observed": "valuer status OK (99.98111000000002 USD); tx 0x43e7e8e4982b9e5efd8e8994d2c956116c668f2e55c569dcb3ea40173c89cac3 (success), userOp success=true; wallet qUSD -100000000",
+      "pass": true,
+      "txs": [
+        {
+          "label": "fault pool: $100 swap with healthy test feed",
+          "hash": "0x43e7e8e4982b9e5efd8e8994d2c956116c668f2e55c569dcb3ea40173c89cac3",
+          "status": "success",
+          "block": 68156424,
+          "gasUsed": 1511259,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "202365134",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "9067756365134"
+        }
+      ]
+    },
+    {
+      "id": "O01-unsigned",
+      "section": "oracle",
+      "name": "[test feed] STALE price (USD test feed 100,000 s old; limit 90,000 s): swap is treated as needing authorisation and rejected atomically",
+      "expected": "valuer STALE_PRICE; TradeAuthorizationRequired(oracleStatus=6); no state change",
+      "observed": "valuer: STALE_PRICE; tx 0x1b695df90633f3c1baec044eacf42e234f3c9ba20adf65a5022be6500f91897c (success), userOp success=false; Wrapped(hook call 0xb47b2fb1: TradeAuthorizationRequired(0x9d978dcA3d0a62B209174c8710C1B07D58f929Fe, 100000000, 0, 6)); state unchanged: true; feed fault tx 0x7e27dc345f32e61e5471d9663b7329d3daa051b8d428813d096a81f635324b0b",
+      "pass": true,
+      "txs": [
+        {
+          "label": "test feed: setAge(100000)",
+          "hash": "0x7e27dc345f32e61e5471d9663b7329d3daa051b8d428813d096a81f635324b0b",
+          "status": "success",
+          "block": 68156448,
+          "gasUsed": 28866,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "8231078",
+          "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+          "to": "0xf75bedd8da53f5792e0e8413a175cc6aa97f9557",
+          "contractAddress": null,
+          "feeWei": "173204231078"
+        },
+        {
+          "label": "[test feed] STALE price (USD test feed 100,000 s old; limit 90,000 s): $100 swap, NO signature",
+          "hash": "0x1b695df90633f3c1baec044eacf42e234f3c9ba20adf65a5022be6500f91897c",
+          "status": "success",
+          "block": 68156474,
+          "gasUsed": 1481148,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "188916424",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "8887076916424"
+        }
+      ]
+    },
+    {
+      "id": "O01-signed",
+      "section": "oracle",
+      "name": "[test feed] STALE price (USD test feed 100,000 s old; limit 90,000 s): a valid ML-DSA-44 trade signature still authorises the swap (fail closed, not fail dead)",
+      "expected": "executes; trade nonce +1",
+      "observed": "tx 0x683cc9bfdf509fe34349ad3df2ba8357594715b78448a659afc296dc0d816b2e (success), userOp success=true; wallet qUSD -100000000; tradeNonce 0->1",
+      "pass": true,
+      "txs": [
+        {
+          "label": "[test feed] STALE price (USD test feed 100,000 s old; limit 90,000 s): $100 swap WITH trade signature",
+          "hash": "0x683cc9bfdf509fe34349ad3df2ba8357594715b78448a659afc296dc0d816b2e",
+          "status": "success",
+          "block": 68156510,
+          "gasUsed": 2964812,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "350473752",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "17789222473752"
+        }
+      ]
+    },
+    {
+      "id": "O02-unsigned",
+      "section": "oracle",
+      "name": "[test feed] INVALID price: zero: swap is treated as needing authorisation and rejected atomically",
+      "expected": "valuer NON_POSITIVE_PRICE; TradeAuthorizationRequired(oracleStatus=3); no state change",
+      "observed": "valuer: NON_POSITIVE_PRICE; tx 0xf4a92693995542564119c3cc3eef720809d5d8658c2e22e303e507ba524371b6 (success), userOp success=false; Wrapped(hook call 0xb47b2fb1: TradeAuthorizationRequired(0x9d978dcA3d0a62B209174c8710C1B07D58f929Fe, 100000000, 0, 3)); state unchanged: true; feed fault tx 0x9020f03469739fac1531bee69ead871322200d044cf3847df862cc09de45691a",
+      "pass": true,
+      "txs": [
+        {
+          "label": "test feed: setAnswer(0)",
+          "hash": "0x9020f03469739fac1531bee69ead871322200d044cf3847df862cc09de45691a",
+          "status": "success",
+          "block": 68156539,
+          "gasUsed": 31819,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "7926090",
+          "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+          "to": "0xf75bedd8da53f5792e0e8413a175cc6aa97f9557",
+          "contractAddress": null,
+          "feeWei": "190921926090"
+        },
+        {
+          "label": "[test feed] INVALID price: zero: $100 swap, NO signature",
+          "hash": "0xf4a92693995542564119c3cc3eef720809d5d8658c2e22e303e507ba524371b6",
+          "status": "success",
+          "block": 68156562,
+          "gasUsed": 1480487,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "195330962",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "8883117330962"
+        }
+      ]
+    },
+    {
+      "id": "O02-untrusted",
+      "section": "oracle",
+      "name": "[test feed] Oracle fault + untrusted router: even a $100 swap is rejected (no way to authorise)",
+      "expected": "LargeSwapRequiresTrustedRouter(oracleStatus 3)",
+      "observed": "tx 0xbd25b557c83dcad608e20b0b60e4e45905b402b5160cc8d0c69c4631bf3e05c4 reverted; Wrapped(hook call 0xb47b2fb1: LargeSwapRequiresTrustedRouter(0x8B5bcC363ddE2614281aD875bad385E0A785D3B9, 100000000, 0, 3))",
+      "pass": true,
+      "txs": [
+        {
+          "label": "[test feed] oracle fault: $100 swap via the untrusted official router",
+          "hash": "0xbd25b557c83dcad608e20b0b60e4e45905b402b5160cc8d0c69c4631bf3e05c4",
+          "status": "reverted",
+          "block": 68156594,
+          "gasUsed": 97686,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "12807667",
+          "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+          "to": "0x8b5bcc363dde2614281ad875bad385e0a785d3b9",
+          "contractAddress": null,
+          "feeWei": "586128807667"
+        }
+      ]
+    },
+    {
+      "id": "O03-unsigned",
+      "section": "oracle",
+      "name": "[test feed] INVALID price: negative: swap is treated as needing authorisation and rejected atomically",
+      "expected": "valuer NON_POSITIVE_PRICE; TradeAuthorizationRequired(oracleStatus=3); no state change",
+      "observed": "valuer: NON_POSITIVE_PRICE; tx 0xa9ffbe338835a6a77e474111dc7c14a71c1200267a9bbb8ea450c397fed039b4 (success), userOp success=false; Wrapped(hook call 0xb47b2fb1: TradeAuthorizationRequired(0x9d978dcA3d0a62B209174c8710C1B07D58f929Fe, 100000000, 0, 3)); state unchanged: true; feed fault tx 0xedd020a899111e2d007dabbbe4498b0a71bc34ec1f85884818d42f3aa8a20951",
+      "pass": true,
+      "txs": [
+        {
+          "label": "test feed: setAnswer(-1)",
+          "hash": "0xedd020a899111e2d007dabbbe4498b0a71bc34ec1f85884818d42f3aa8a20951",
+          "status": "success",
+          "block": 68156614,
+          "gasUsed": 37003,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "7729296",
+          "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+          "to": "0xf75bedd8da53f5792e0e8413a175cc6aa97f9557",
+          "contractAddress": null,
+          "feeWei": "222025729296"
+        },
+        {
+          "label": "[test feed] INVALID price: negative: $100 swap, NO signature",
+          "hash": "0xa9ffbe338835a6a77e474111dc7c14a71c1200267a9bbb8ea450c397fed039b4",
+          "status": "success",
+          "block": 68156640,
+          "gasUsed": 1479733,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "189769940",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "8878587769940"
+        }
+      ]
+    },
+    {
+      "id": "O04-unsigned",
+      "section": "oracle",
+      "name": "[test feed] UNAVAILABLE oracle (latestRoundData reverts): swap is treated as needing authorisation and rejected atomically",
+      "expected": "valuer FEED_CALL_FAILED; TradeAuthorizationRequired(oracleStatus=2); no state change",
+      "observed": "valuer: FEED_CALL_FAILED; tx 0x09ece7a8bf8fd1c7217c80f3c7bf3d407cad7aaa351908bf6d0386a1d7e25c46 (success), userOp success=false; Wrapped(hook call 0xb47b2fb1: TradeAuthorizationRequired(0x9d978dcA3d0a62B209174c8710C1B07D58f929Fe, 100000000, 0, 2)); state unchanged: true; feed fault tx 0x0b1225ccfb920bc1f42b7298642cf4377f297c51178a3952325bac7b62a280d1",
+      "pass": true,
+      "txs": [
+        {
+          "label": "test feed: setFailing(true)",
+          "hash": "0x0b1225ccfb920bc1f42b7298642cf4377f297c51178a3952325bac7b62a280d1",
+          "status": "success",
+          "block": 68156673,
+          "gasUsed": 26425,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "7729296",
+          "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+          "to": "0xf75bedd8da53f5792e0e8413a175cc6aa97f9557",
+          "contractAddress": null,
+          "feeWei": "158557729296"
+        },
+        {
+          "label": "[test feed] UNAVAILABLE oracle (latestRoundData reverts): $100 swap, NO signature",
+          "hash": "0x09ece7a8bf8fd1c7217c80f3c7bf3d407cad7aaa351908bf6d0386a1d7e25c46",
+          "status": "success",
+          "block": 68156699,
+          "gasUsed": 1477045,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "181445263",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "8862451445263"
+        }
+      ]
+    },
+    {
+      "id": "O04-signed",
+      "section": "oracle",
+      "name": "[test feed] UNAVAILABLE oracle (latestRoundData reverts): a valid ML-DSA-44 trade signature still authorises the swap (fail closed, not fail dead)",
+      "expected": "executes; trade nonce +1",
+      "observed": "tx 0x7d878e8817ad279b591b2bd8a473985fb34dcdea71d7409ab32ab9c075062b33 (success), userOp success=true; wallet qUSD -100000000; tradeNonce 1->2",
+      "pass": true,
+      "txs": [
+        {
+          "label": "[test feed] UNAVAILABLE oracle (latestRoundData reverts): $100 swap WITH trade signature",
+          "hash": "0x7d878e8817ad279b591b2bd8a473985fb34dcdea71d7409ab32ab9c075062b33",
+          "status": "success",
+          "block": 68156737,
+          "gasUsed": 2939108,
+          "effectiveGasPrice": "6000392",
+          "l1Fee": "335533777",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "17636135664113"
+        }
+      ]
+    },
+    {
+      "id": "O05",
+      "section": "oracle",
+      "name": "[test feed] Recovery: after the feed is healthy again, $100 swaps need no signature",
+      "expected": "valuer OK",
+      "observed": "valuer OK (99.98111000000002 USD); restore tx 0x73124a7f4a0a334a63a197cf0c5ffebebfc806aa84911700d768e9946a0db141",
+      "pass": true,
+      "txs": [
+        {
+          "label": "restore test USD feed",
+          "hash": "0x73124a7f4a0a334a63a197cf0c5ffebebfc806aa84911700d768e9946a0db141",
+          "status": "success",
+          "block": 68156760,
+          "gasUsed": 33867,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "7103853",
+          "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+          "to": "0xf75bedd8da53f5792e0e8413a175cc6aa97f9557",
+          "contractAddress": null,
+          "feeWei": "203209103853"
+        }
+      ]
+    },
+    {
+      "id": "O06",
+      "section": "oracle",
+      "name": "[test feed] $100 swap executes again without a signature once the feed recovers",
+      "expected": "success",
+      "observed": "tx 0xd00acb2f66e87b8dd5bde012bec3961444120aad36464114211c8dbb6bd957ab (success), userOp success=true; wallet qUSD -100000000",
+      "pass": true,
+      "txs": [
+        {
+          "label": "fault pool: $100 swap after feed recovery",
+          "hash": "0xd00acb2f66e87b8dd5bde012bec3961444120aad36464114211c8dbb6bd957ab",
+          "status": "success",
+          "block": 68156786,
+          "gasUsed": 1496737,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "175008302",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "8980597008302"
+        }
+      ]
+    },
+    {
+      "id": "B01",
+      "section": "bundler",
+      "name": "Public bundler public.pimlico.io: chain and EntryPoint v0.7 support",
+      "expected": "chain 84532, canonical EntryPoint v0.7 supported",
+      "observed": "eth_chainId 0x14a34 (84532); eth_supportedEntryPoints [\"0x5FF137D4b0FDCD49DcA30c7CF57E578a026d2789\",\"0x0000000071727De22E5E9d8BAf0edAc6f37da032\",\"0x4337084D9E255Ff0702461CF8895CE9E3b5Ff108\",\"0x433709009B8330FDa32311DF1C2AFA402eD8D009\"]",
+      "pass": true,
+      "txs": []
+    },
+    {
+      "id": "B02",
+      "section": "bundler",
+      "name": "Native transfer UserOperation sent through the public bundler (eth_sendUserOperation)",
+      "expected": "accepted, included, executed on-chain",
+      "observed": "gasPrice from bundler: maxFee 7700000 maxPriority 1100000; bundler estimate: verificationGasLimit 1386536, callGasLimit 17955, preVerificationGas 89543; accepted, userOpHash 0x775354166a6fbf31b6cfb3809501eca59bebf6ef633da0f7388360f54c1e3f7f (matches EntryPoint hash: true); included in tx 0xb29a1b519c5fd92fff0694832e462fbecd1ec068deeae85d7e6309087e510be2 (block 68156828), userOp success=true, actualGasUsed 1409281, tx gasUsed 1383697",
+      "pass": true,
+      "txs": [
+        {
+          "label": "Native transfer UserOperation sent through the public bundler (eth_sendUserOperation)",
+          "hash": "0xb29a1b519c5fd92fff0694832e462fbecd1ec068deeae85d7e6309087e510be2",
+          "status": "success",
+          "block": 68156828,
+          "gasUsed": 1383697,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "159387430",
+          "from": "0x4337ee1378d86aef8f8572275df3af8f9425dcb7",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "8302341387430"
+        }
+      ]
+    },
+    {
+      "id": "B03",
+      "section": "bundler",
+      "name": "Bundled UserOperation changed on-chain state as signed",
+      "expected": "recipient +0.00005 ETH",
+      "observed": "recipient +50000000000000 wei",
+      "pass": true,
+      "txs": []
+    },
+    {
+      "id": "B04",
+      "section": "bundler",
+      "name": "Uniswap v4 swap ($100, approve + swap batch) through the public bundler",
+      "expected": "accepted, included, executed on-chain",
+      "observed": "gasPrice from bundler: maxFee 7700000 maxPriority 1100000; bundler estimate: verificationGasLimit 1406312, callGasLimit 162973, preVerificationGas 95870; accepted, userOpHash 0xda8167caa7607871560af7f1e63ede4a1c617dadca3362603c812db8a5cd9164 (matches EntryPoint hash: true); included in tx 0x54904caffbe614808ca79726b45934edd98c905ea7be1ec6a913587a407324ff (block 68156867), userOp success=true, actualGasUsed 1550161, tx gasUsed 1498274",
+      "pass": true,
+      "txs": [
+        {
+          "label": "Uniswap v4 swap ($100, approve + swap batch) through the public bundler",
+          "hash": "0x54904caffbe614808ca79726b45934edd98c905ea7be1ec6a913587a407324ff",
+          "status": "success",
+          "block": 68156867,
+          "gasUsed": 1498274,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "169657199",
+          "from": "0x433790f306ead870d93e88ccab16998c75cf8c7d",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "8989813657199"
+        }
+      ]
+    },
+    {
+      "id": "B05",
+      "section": "bundler",
+      "name": "Bundler rejects a UserOperation with an invalid ML-DSA signature during its own simulation",
+      "expected": "eth_sendUserOperation error (signature validation)",
+      "observed": "{\"message\":\"UserOperation reverted with reason: AA24 signature error\",\"code\":-32507}",
+      "pass": true,
+      "txs": []
+    },
+    {
+      "id": "A01",
+      "section": "real-assets",
+      "name": "Feed suitability: each REAL input token is paired with the Chainlink feed of the same asset",
+      "expected": "USDC token <-> \"USDC / USD\"; WETH9 <-> \"ETH / USD\"; valuer status OK",
+      "observed": "0x036CbD53842c5426634e7929541eC2318f3dCF7e: symbol USDC, 6 dec <-> feed 0xd30e2101a97dcbAeBCBC04F14C3f624E67A35165 \"USDC / USD\" (age 39783 s); 0x4200000000000000000000000000000000000006: symbol WETH, 18 dec <-> feed 0x4aDC67696bA383F43DD60A9e78F2C97Fbbfc7cb1 \"ETH / USD\" (age 80 s); valuer: 1 USDC = 0.9998111 USD, 0.01 WETH = 14.0932884987 USD",
+      "pass": true,
+      "txs": []
+    },
+    {
+      "id": "A02",
+      "section": "real-assets",
+      "name": "Exact-input swap of 2 real USDC for real WETH through wallet -> trusted router -> real-asset hook (no trade signature needed)",
+      "expected": "success; settlement matches deltas",
+      "observed": "tx 0xf792d58bbb2ebd50a4a4c792e715c707621a4d842e700f390f8c5d0840f7e660 success, userOp success=true, handleOps gas 1547882; wallet -2000000 USDC units, +1277078565319870 WETH wei; PoolManager USDC +2000000; router holds 0; transfer tx 0x64924f2945d80582d0871cf851e12ca97df5233b0a91e898d6ba1faecf71c2d9",
+      "pass": true,
+      "txs": [
+        {
+          "label": "transfer 5 real USDC to the wallet",
+          "hash": "0x64924f2945d80582d0871cf851e12ca97df5233b0a91e898d6ba1faecf71c2d9",
+          "status": "success",
+          "block": 68158323,
+          "gasUsed": 62159,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "6639856",
+          "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+          "to": "0x036cbd53842c5426634e7929541ec2318f3dcf7e",
+          "contractAddress": null,
+          "feeWei": "372960639856"
+        },
+        {
+          "label": "REAL assets: exact-input swap 2 USDC -> WETH",
+          "hash": "0xf792d58bbb2ebd50a4a4c792e715c707621a4d842e700f390f8c5d0840f7e660",
+          "status": "success",
+          "block": 68158347,
+          "gasUsed": 1547882,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "162355472",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "9287454355472"
+        }
+      ]
+    },
+    {
+      "id": "A03",
+      "section": "real-assets",
+      "name": "Exact-output swap (0.0005 real WETH out) on the real-asset pool",
+      "expected": "exactly 0.0005 WETH received",
+      "observed": "tx 0x87f1b59ce38aa5bcddf6bfff5dcda8f625e1fa3b6fbf2574984cbb60ce4998ee success, userOp success=true; input 903713 USDC units (max 3000000), received 500000000000000 WETH wei (requested 500000000000000)",
+      "pass": true,
+      "txs": [
+        {
+          "label": "REAL assets: exact-OUTPUT swap 0.0005 WETH out",
+          "hash": "0x87f1b59ce38aa5bcddf6bfff5dcda8f625e1fa3b6fbf2574984cbb60ce4998ee",
+          "status": "success",
+          "block": 68158380,
+          "gasUsed": 1531337,
+          "effectiveGasPrice": "6000000",
+          "l1Fee": "161855591",
+          "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+          "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "contractAddress": null,
+          "feeWei": "9188183855591"
+        }
+      ]
+    },
+    {
+      "id": "A04",
+      "section": "real-assets",
+      "name": "Threshold ($10,000) with REAL assets",
+      "expected": "would need > $10,000 of real USDC/WETH",
+      "observed": "UNTESTED: the deployer holds about 16 USDC and 0.3 ETH of testnet assets; Circle testnet USDC cannot be minted programmatically. The threshold was exercised only with the worthless test tokens (section \"threshold\") against the same genuine feeds.",
+      "pass": null,
+      "txs": []
+    },
+    {
+      "id": "A05",
+      "section": "real-assets",
+      "name": "Oracle stale / invalid / unavailable on the GENUINE Chainlink feeds",
+      "expected": "would need a live Chainlink feed in that state",
+      "observed": "UNTESTED on live Chainlink feeds (they cannot be forced into those states). The same hook and valuer code was exercised with a controllable test feed (section \"oracle\"). A real outage would produce the same fail-closed behaviour only if the feed contract itself reverts or reports a stale/non-positive answer.",
+      "pass": null,
+      "txs": []
+    }
+  ],
+  "transactions": [
+    {
+      "label": "deploy wallet public-key blob",
+      "hash": "0xc0d900ee6762a16478a12b025365be1b76a727261e60ab19b82dc49930e13b03",
+      "status": "success",
+      "block": 68153613,
+      "gasUsed": 4434529,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "1656158808",
+      "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+      "to": null,
+      "contractAddress": "0x1c2fe11798b9b8ff67654086b2056f18164952a9",
+      "feeWei": "26608830158808"
+    },
+    {
+      "label": "factory.createAccount(pk, blob)",
+      "hash": "0xdf47c70b740519f0810eff01f612228823d5e2c55f06426f466eaf5c6d47dd49",
+      "status": "success",
+      "block": 68153625,
+      "gasUsed": 2144517,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "115155411",
+      "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+      "to": "0xabe6e690c015392cda65c229667441aba0b95849",
+      "contractAddress": null,
+      "feeWei": "12867217155411"
+    },
+    {
+      "label": "fund wallet 0.01 ETH",
+      "hash": "0x506ad5d4994b098b17df28f8340d606abbeeddf76ca08c544df179fc1bc6876e",
+      "status": "success",
+      "block": 68153659,
+      "gasUsed": 21067,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "9409079",
+      "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+      "to": "0x9d978dca3d0a62b209174c8710c1b07d58f929fe",
+      "contractAddress": null,
+      "feeWei": "126411409079"
+    },
+    {
+      "label": "mint 2,000,000 qUSD to wallet",
+      "hash": "0x7899adc81eb7fe5752454821d13e5c55a6b058de5d42a390635cd1d308982c86",
+      "status": "success",
+      "block": 68153669,
+      "gasUsed": 50956,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "9409079",
+      "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+      "to": "0x6d3956f387320856b2652433cea18f14f71a0f30",
+      "contractAddress": null,
+      "feeWei": "305745409079"
+    },
+    {
+      "label": "mint 500 qETH to wallet",
+      "hash": "0x6270be86d1efb65a02c12f31207820e1a0ea828cbc27b7858a9c397f38f99fd8",
+      "status": "success",
+      "block": 68153680,
+      "gasUsed": 50980,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "9409079",
+      "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+      "to": "0x793db3a2903763e2067f0b5dce3b0948a41668b5",
+      "contractAddress": null,
+      "feeWei": "305889409079"
+    },
+    {
+      "label": "Native transfer of 0.0001 ETH via UserOperation",
+      "hash": "0xe0e28b920e5f616e5d3f15bf6d899428987169a14c8647b94dfc3270b21c2776",
+      "status": "success",
+      "block": 68153700,
+      "gasUsed": 1452328,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "213662130",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "8714181662130"
+    },
+    {
+      "label": "ERC-20 transfer (10 qUSD) via UserOperation",
+      "hash": "0x45b5986d1771a1821ab06cc19a4dacfea2471153f9a9ec0716f729dad2b5d449",
+      "status": "success",
+      "block": 68153719,
+      "gasUsed": 1413225,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "215125522",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "8479565125522"
+    },
+    {
+      "label": "ERC-20 approval (25 qUSD to recipient) via UserOperation",
+      "hash": "0x4cc0628ccaf4f4b77b76184143d7c3cb60fc1677e7b3bf31041718a320cf6f98",
+      "status": "success",
+      "block": 68153737,
+      "gasUsed": 1408011,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "215125522",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "8448281125522"
+    },
+    {
+      "label": "Contract interaction (call qUSD.mint on a third-party contract) via UserOperation",
+      "hash": "0xefab0889dd1a13f49bc7b8213677617c61042891797461c53f990c2eb6a200bc",
+      "status": "success",
+      "block": 68153758,
+      "gasUsed": 1397147,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "205661969",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "8383087661969"
+    },
+    {
+      "label": "Batch of 3 calls (native + qUSD + qETH transfers) in one UserOperation",
+      "hash": "0x1e71d1e636a947f22bb2be6db5885fccff2cb4d745e7f7a1a0350ff3648f096a",
+      "status": "success",
+      "block": 68153778,
+      "gasUsed": 1444139,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "213571787",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "8665047571787"
+    },
+    {
+      "label": "Invalid ML-DSA signature (one hex digit of the signature changed)",
+      "hash": "0x144116fae98f56a621b7b08b4f0d6f7e541c0b01de127319ceb90316d401009b",
+      "status": "reverted",
+      "block": 68153811,
+      "gasUsed": 1368154,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "196209127",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "8209120209127"
+    },
+    {
+      "label": "Modified UserOperation (callData changed after signing)",
+      "hash": "0x0601851610721d40ec17a5d503e45ffc33f4663281180b56406aa1f849fa47e1",
+      "status": "reverted",
+      "block": 68153828,
+      "gasUsed": 1368166,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "196279908",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "8209192279908"
+    },
+    {
+      "label": "Modified UserOperation (gas fees changed after signing)",
+      "hash": "0x972a76fbcd61bc49a9a406dfd07fe01b7cd743dc064aaf449f1cc4444dacefad",
+      "status": "reverted",
+      "block": 68153847,
+      "gasUsed": 1368154,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "196209127",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "8209120209127"
+    },
+    {
+      "label": "Replay of an already executed UserOperation",
+      "hash": "0x1846ab5557e7f1c446653af3936113efa4faf1306d885a192e8d154d6d9c3115",
+      "status": "reverted",
+      "block": 68153864,
+      "gasUsed": 1369919,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "196350688",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "8219710350688"
+    },
+    {
+      "label": "Valid ML-DSA signature from the WRONG key (fee-admin key)",
+      "hash": "0x98dc0437a7562b157c3250b1bbdd08b491ce52f13d0e43d5bdddfb42a5d9ad6a",
+      "status": "reverted",
+      "block": 68153887,
+      "gasUsed": 1370339,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "190479629",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "8222224479629"
+    },
+    {
+      "label": "Expired UserOperation (validUntil in the past)",
+      "hash": "0x3a075a32229bae3cdd1dc7c19da48bb24eecf11e0a8944bd7d254ad250b5d6d2",
+      "status": "reverted",
+      "block": 68153910,
+      "gasUsed": 1366597,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "188905469",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "8199770905469"
+    },
+    {
+      "label": "direct execute() from submitter EOA",
+      "hash": "0x04e8fe3d95cae9eb06580b8baa0c5f57c263eaae2bc725f7e593be3e64a6bcd9",
+      "status": "reverted",
+      "block": 68153926,
+      "gasUsed": 23220,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "8287663",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x9d978dca3d0a62b209174c8710c1b07d58f929fe",
+      "contractAddress": null,
+      "feeWei": "139328287663"
+    },
+    {
+      "label": "direct execute() from deployer EOA (holds all test funds)",
+      "hash": "0x125f78c51d6956ff15f01c893a26dd0e16fc2f2625201435b98510faeb8c898d",
+      "status": "reverted",
+      "block": 68153937,
+      "gasUsed": 23220,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "8419634",
+      "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+      "to": "0x9d978dca3d0a62b209174c8710c1b07d58f929fe",
+      "contractAddress": null,
+      "feeWei": "139328419634"
+    },
+    {
+      "label": "deploy QuantumSwapGuardHook (Chainlink pool) + initialize pool",
+      "hash": "0x944ed59c776db402171d89942079204b2e48ff0a0cca8c0d16fafeea8e6e552b",
+      "status": "success",
+      "block": 68151431,
+      "gasUsed": 3766936,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "909890084",
+      "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+      "to": "0x4e59b44847b379578588920ca78fbf26c0b4956c",
+      "contractAddress": null,
+      "feeWei": "22602525890084"
+    },
+    {
+      "label": "add liquidity +9e16 (official PoolModifyLiquidityTest)",
+      "hash": "0xeda3a5be85ae55a9cc4e3f8efff026b275604d7a7f67c1c8e0ed0697f02c2699",
+      "status": "success",
+      "block": 68154771,
+      "gasUsed": 162380,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "12833727",
+      "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+      "to": "0x37429cd17cb1454c34e7f50b09725202fd533039",
+      "contractAddress": null,
+      "feeWei": "974292833727"
+    },
+    {
+      "label": "add liquidity +1e15 (temporary position, salt 3)",
+      "hash": "0xc41198ebcdbd333c8033fd365fc3571ffdc50d8a55a1fd0d4a0bbc3b40ef1f5a",
+      "status": "success",
+      "block": 68154781,
+      "gasUsed": 162380,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "12531174",
+      "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+      "to": "0x37429cd17cb1454c34e7f50b09725202fd533039",
+      "contractAddress": null,
+      "feeWei": "974292531174"
+    },
+    {
+      "label": "remove liquidity -1e15 (salt 3)",
+      "hash": "0xfb7f58dfe1a3b9d6a73195a67f9acb4dcd52033deee5405b9edee372306533e8",
+      "status": "success",
+      "block": 68154794,
+      "gasUsed": 128692,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "12470664",
+      "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+      "to": "0x37429cd17cb1454c34e7f50b09725202fd533039",
+      "contractAddress": null,
+      "feeWei": "772164470664"
+    },
+    {
+      "label": "$100 exact-input swap, no trade signature",
+      "hash": "0xedb7de334155114cdc4b6eceb230e83ef9abde1e607dec04c1b64dfc6d2c56e3",
+      "status": "success",
+      "block": 68154832,
+      "gasUsed": 1523175,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "174637580",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "9139224637580"
+    },
+    {
+      "label": "$9999 exact-input swap, no trade signature",
+      "hash": "0x02d45e15307c308b4b41352009e4766d47083dc709e9656641b634ea59aa6ec3",
+      "status": "success",
+      "block": 68154883,
+      "gasUsed": 1506562,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "174696717",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "9039546696717"
+    },
+    {
+      "label": "$10000 exact-input swap, no trade signature",
+      "hash": "0x31df6557e0a8a67f3901e883a2d001ae513dea166374e982f849aaac6de81f4a",
+      "status": "success",
+      "block": 68154934,
+      "gasUsed": 1506579,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "167586235",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "9039641586235"
+    },
+    {
+      "label": "$10001 exact-input swap, NO trade signature (must be rejected)",
+      "hash": "0xd673fd67135be9b3eb06bb431f5a1efe961993977d09bc98a27841ea77d2e8a4",
+      "status": "success",
+      "block": 68154983,
+      "gasUsed": 1490947,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "170328421",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "8945852328421"
+    },
+    {
+      "label": "$10001 exact-input swap WITH ML-DSA-44 trade signature",
+      "hash": "0x8c285146ae00f99d36672c3361f7eaa9a299f184c5c826a8924e3c6e67eeb0e6",
+      "status": "success",
+      "block": 68155015,
+      "gasUsed": 2974666,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "307055216",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "17848303055216"
+    },
+    {
+      "label": "$15000 exact-input swap, NO trade signature (must be rejected)",
+      "hash": "0x5fa7f68b3c49aacb39125897d6414c59a73c55612e5b5af4fefdaa658bdf48aa",
+      "status": "success",
+      "block": 68155063,
+      "gasUsed": 1490540,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "165339773",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "8943405339773"
+    },
+    {
+      "label": "$15000 exact-input swap WITH ML-DSA-44 trade signature",
+      "hash": "0xbbbc27a851dcedffa5c4b9a4d6ecc2b0999bc16a16dc066103b15035aefae768",
+      "status": "success",
+      "block": 68155096,
+      "gasUsed": 2956821,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "294195158",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "17741220195158"
+    },
+    {
+      "label": "$50000 exact-input swap, NO trade signature (must be rejected)",
+      "hash": "0x869f3da24a485cd2f05e7ac50cfb1a7982f78203cbe8bd766bed9b2b5771c354",
+      "status": "success",
+      "block": 68155156,
+      "gasUsed": 1490634,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "160289667",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "8943964289667"
+    },
+    {
+      "label": "$50000 exact-input swap WITH ML-DSA-44 trade signature",
+      "hash": "0x9bfbc731fa90311b703780ea31d22a9898e2f745e2c8ddde6e3d122dfb031123",
+      "status": "success",
+      "block": 68155205,
+      "gasUsed": 2955614,
+      "effectiveGasPrice": "6001718",
+      "l1Fee": "325577300",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "17739087322152"
+    },
+    {
+      "label": "exact-OUTPUT swap, 3 qETH out, below threshold",
+      "hash": "0x242faad2a58fbe34fa20a0e80892eb6734b195e32603b3098cb5edef330e97b1",
+      "status": "success",
+      "block": 68155257,
+      "gasUsed": 1525551,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "182010767",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "9153488010767"
+    },
+    {
+      "label": "exact-OUTPUT swap 8 qETH out, NO trade signature (must be rejected)",
+      "hash": "0x3876addcb4047e3fc3ecfa8f39882516f820fc83d8d3789f1043beb62c050e98",
+      "status": "success",
+      "block": 68155305,
+      "gasUsed": 1473219,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "182566414",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "8839496566414"
+    },
+    {
+      "label": "exact-OUTPUT swap, signature commits to the max input (must be rejected)",
+      "hash": "0xce890fdd98a8f52960e94c334e83fdb12202c10f2c9961205657eae0cb917dbf",
+      "status": "success",
+      "block": 68155335,
+      "gasUsed": 2916575,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "360223772",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "17499810223772"
+    },
+    {
+      "label": "exact-OUTPUT swap 8 qETH out WITH trade signature over the actual input",
+      "hash": "0x256660731766c4723f7861b9cc28e2b4d7a240ee3a1aa1130af2cc267451fe46",
+      "status": "success",
+      "block": 68155366,
+      "gasUsed": 2957559,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "359501629",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "17745713501629"
+    },
+    {
+      "label": "$15,000 swap with an INVALID (tampered) trade signature",
+      "hash": "0x0fe11225487ce6592aec7b8b1bd2c2b5dea51dac868f3a82dd408ce6f9db88bb",
+      "status": "success",
+      "block": 68155414,
+      "gasUsed": 2918125,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "360355071",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "17509110355071"
+    },
+    {
+      "label": "$15,000 swap with an EXPIRED trade signature",
+      "hash": "0xd3aa264de0efc5587e29cca7a6f191a6500793e92f5f0454e0f6c94eb7c5bf0f",
+      "status": "success",
+      "block": 68155460,
+      "gasUsed": 1524932,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "370893119",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "9149962893119"
+    },
+    {
+      "label": "$15,000 swap with a trade signature for the WRONG ACCOUNT",
+      "hash": "0x56118f791470dab338d1fb20a0bcd396c1ec08d8cd230de4993189b23281b780",
+      "status": "success",
+      "block": 68155508,
+      "gasUsed": 2914802,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "385768417",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "17489197768417"
+    },
+    {
+      "label": "$15,000 swap with a trade signature for the WRONG POOL (the oracle-fault pool's real pool id)",
+      "hash": "0xb3c2020ede32f31d3aba628f4b7239a25aa9485e969b7657db9c500a60c6551e",
+      "status": "success",
+      "block": 68155556,
+      "gasUsed": 2914217,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "363846879",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "17485665846879"
+    },
+    {
+      "label": "$15,000 swap with a trade signature for the WRONG RECIPIENT",
+      "hash": "0x9b188088520008cf12ee6e80007f6c42853f4d6dc01acdb1a2bb98d0f15c173b",
+      "status": "success",
+      "block": 68155602,
+      "gasUsed": 2913650,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "363247471",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "17482263247471"
+    },
+    {
+      "label": "$15,000 swap with a trade signature for the WRONG ROUTER",
+      "hash": "0xfa9adb43d137506104e7341cbf63000a4d1cc021f774663231a5ebc33586c29c",
+      "status": "success",
+      "block": 68155650,
+      "gasUsed": 2912979,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "379922828",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "17478253922828"
+    },
+    {
+      "label": "$15,000 swap with a trade signature for the WRONG CHAIN (Ethereum Sepolia id)",
+      "hash": "0x6c9792a8276d6f5a9b97850f6d7671ad09c91b9e1e0a48470a3bfb4d6d635f3d",
+      "status": "success",
+      "block": 68155696,
+      "gasUsed": 2915895,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "366123929",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "17495736123929"
+    },
+    {
+      "label": "$15,000 swap with a trade signature for the WRONG HOOK address",
+      "hash": "0x2925727d20eaf933844329416ea696250d4bb54aaf8c287a733457995ab07562",
+      "status": "success",
+      "block": 68155739,
+      "gasUsed": 2916719,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "400182961",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "17500714182961"
+    },
+    {
+      "label": "REPLAY of a previously used $15,000 trade signature",
+      "hash": "0x14f13b7a9b4a8346e5630a33c886e925a3b89db9bd1f611f29d876ffaa8beaac",
+      "status": "success",
+      "block": 68155784,
+      "gasUsed": 1528486,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "400182961",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "9171316182961"
+    },
+    {
+      "label": "approve qUSD to official PoolSwapTest",
+      "hash": "0x27e9b1b0d4422bc7a86268b2ff075ce0ae76cf986a1bf6d43497cb0757973427",
+      "status": "success",
+      "block": 68155811,
+      "gasUsed": 45831,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "8732999",
+      "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+      "to": "0x6d3956f387320856b2652433cea18f14f71a0f30",
+      "contractAddress": null,
+      "feeWei": "274994732999"
+    },
+    {
+      "label": "$50 swap through the official PoolSwapTest (allowed)",
+      "hash": "0x60f73ec7422de87896457c097a480d5f4398db7fc78dd71ad5b2b405d796b2d9",
+      "status": "success",
+      "block": 68155820,
+      "gasUsed": 148582,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "14470833",
+      "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+      "to": "0x8b5bcc363dde2614281ad875bad385e0a785d3b9",
+      "contractAddress": null,
+      "feeWei": "891506470833"
+    },
+    {
+      "label": "$15,000 swap via the untrusted official router (must be rejected)",
+      "hash": "0xac512df11ff35c9141a5b82295da1d044b93a10d62939f7b121952aab3ed0d66",
+      "status": "reverted",
+      "block": 68155830,
+      "gasUsed": 107971,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "14616936",
+      "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+      "to": "0x8b5bcc363dde2614281ad875bad385e0a785d3b9",
+      "contractAddress": null,
+      "feeWei": "647840616936"
+    },
+    {
+      "label": "approve qUSD to QuantumSwapRouter (deployer EOA)",
+      "hash": "0x9a8ecbf7b4bb1e7dd585be96116868c598404ddb811b7846f5f7d03409c6f8ff",
+      "status": "success",
+      "block": 68155840,
+      "gasUsed": 45831,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "8732999",
+      "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+      "to": "0x6d3956f387320856b2652433cea18f14f71a0f30",
+      "contractAddress": null,
+      "feeWei": "274994732999"
+    },
+    {
+      "label": "$15,000 swap by an EOA (not a registered MLDSAAccount) via the trusted router",
+      "hash": "0xf29dbc87be660ed4c977f56b63b49d07931b7e76407f9a756e66372e056873cf",
+      "status": "reverted",
+      "block": 68155850,
+      "gasUsed": 138001,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "200021743",
+      "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+      "to": "0x8f7e32c504ad37c5ce177de67aaf609fcab26626",
+      "contractAddress": null,
+      "feeWei": "828206021743"
+    },
+    {
+      "label": "updateFee 3000->3500 with ML-DSA-44 signature",
+      "hash": "0x9c06af0c0746c9ca7d613b14cf73c582da110d2ed2c9a12b39a5aa1e8763638e",
+      "status": "success",
+      "block": 68155862,
+      "gasUsed": 1413957,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "187305914",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0xd9df5a70a9de1cb3d60d5c8c8cbcf00d5c4fa040",
+      "contractAddress": null,
+      "feeWei": "8483929305914"
+    },
+    {
+      "label": "Fee update with an INVALID (tampered) ML-DSA signature is rejected",
+      "hash": "0x3d81d7c45b974abefc5cd23a14e4773aaecaaabea68137a06618422141f245e6",
+      "status": "reverted",
+      "block": 68156203,
+      "gasUsed": 1382071,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "188386827",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0xd9df5a70a9de1cb3d60d5c8c8cbcf00d5c4fa040",
+      "contractAddress": null,
+      "feeWei": "8292614386827"
+    },
+    {
+      "label": "REPLAY of the accepted fee update is rejected",
+      "hash": "0xa77cd2ecd3493ab30898f06898e77fc50eb2b900dec566cc06c9fe287203fa65",
+      "status": "reverted",
+      "block": 68156214,
+      "gasUsed": 119380,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "188677874",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0xd9df5a70a9de1cb3d60d5c8c8cbcf00d5c4fa040",
+      "contractAddress": null,
+      "feeWei": "716468677874"
+    },
+    {
+      "label": "Valid signature submitted with a MODIFIED fee is rejected",
+      "hash": "0xa6f7398cc9332293a43a4040f16ed6729e4ce68a1acd52a9a515510c8c107261",
+      "status": "reverted",
+      "block": 68156225,
+      "gasUsed": 1381641,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "189771781",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0xd9df5a70a9de1cb3d60d5c8c8cbcf00d5c4fa040",
+      "contractAddress": null,
+      "feeWei": "8290035771781"
+    },
+    {
+      "label": "Signature made for the ORIGINAL QuantumGuardHook (same admin key) is rejected on the new hook",
+      "hash": "0x9101f6ead0a0b4bf6bfc41cd23040bfb0efc8fd5162780ae5f7f107b9badeb0d",
+      "status": "reverted",
+      "block": 68156236,
+      "gasUsed": 1383376,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "190431196",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0xd9df5a70a9de1cb3d60d5c8c8cbcf00d5c4fa040",
+      "contractAddress": null,
+      "feeWei": "8300446431196"
+    },
+    {
+      "label": "EXPIRED fee-update signature is rejected",
+      "hash": "0xc6ea9a37937cf140e4b6c091038fd7b6cd3f64e20399bf0d79412075646411e5",
+      "status": "reverted",
+      "block": 68156247,
+      "gasUsed": 119590,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "190870807",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0xd9df5a70a9de1cb3d60d5c8c8cbcf00d5c4fa040",
+      "contractAddress": null,
+      "feeWei": "717730870807"
+    },
+    {
+      "label": "fault pool: $100 swap with healthy test feed",
+      "hash": "0x43e7e8e4982b9e5efd8e8994d2c956116c668f2e55c569dcb3ea40173c89cac3",
+      "status": "success",
+      "block": 68156424,
+      "gasUsed": 1511259,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "202365134",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "9067756365134"
+    },
+    {
+      "label": "test feed: setAge(100000)",
+      "hash": "0x7e27dc345f32e61e5471d9663b7329d3daa051b8d428813d096a81f635324b0b",
+      "status": "success",
+      "block": 68156448,
+      "gasUsed": 28866,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "8231078",
+      "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+      "to": "0xf75bedd8da53f5792e0e8413a175cc6aa97f9557",
+      "contractAddress": null,
+      "feeWei": "173204231078"
+    },
+    {
+      "label": "[test feed] STALE price (USD test feed 100,000 s old; limit 90,000 s): $100 swap, NO signature",
+      "hash": "0x1b695df90633f3c1baec044eacf42e234f3c9ba20adf65a5022be6500f91897c",
+      "status": "success",
+      "block": 68156474,
+      "gasUsed": 1481148,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "188916424",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "8887076916424"
+    },
+    {
+      "label": "[test feed] STALE price (USD test feed 100,000 s old; limit 90,000 s): $100 swap WITH trade signature",
+      "hash": "0x683cc9bfdf509fe34349ad3df2ba8357594715b78448a659afc296dc0d816b2e",
+      "status": "success",
+      "block": 68156510,
+      "gasUsed": 2964812,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "350473752",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "17789222473752"
+    },
+    {
+      "label": "restore test USD feed",
+      "hash": "0xd1921b52249fe33668bd0d11908ac4828ddea5ccd404f5c4fb4f07eff647ebb8",
+      "status": "success",
+      "block": 68156529,
+      "gasUsed": 33867,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "7926090",
+      "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+      "to": "0xf75bedd8da53f5792e0e8413a175cc6aa97f9557",
+      "contractAddress": null,
+      "feeWei": "203209926090"
+    },
+    {
+      "label": "test feed: setAnswer(0)",
+      "hash": "0x9020f03469739fac1531bee69ead871322200d044cf3847df862cc09de45691a",
+      "status": "success",
+      "block": 68156539,
+      "gasUsed": 31819,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "7926090",
+      "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+      "to": "0xf75bedd8da53f5792e0e8413a175cc6aa97f9557",
+      "contractAddress": null,
+      "feeWei": "190921926090"
+    },
+    {
+      "label": "[test feed] INVALID price: zero: $100 swap, NO signature",
+      "hash": "0xf4a92693995542564119c3cc3eef720809d5d8658c2e22e303e507ba524371b6",
+      "status": "success",
+      "block": 68156562,
+      "gasUsed": 1480487,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "195330962",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "8883117330962"
+    },
+    {
+      "label": "approve qUSD to official PoolSwapTest",
+      "hash": "0x824b5d3e237c43edfd6100e88b3e5459dec346b018ced7d05f8747bda431a3cf",
+      "status": "success",
+      "block": 68156584,
+      "gasUsed": 28731,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "7729296",
+      "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+      "to": "0x6d3956f387320856b2652433cea18f14f71a0f30",
+      "contractAddress": null,
+      "feeWei": "172393729296"
+    },
+    {
+      "label": "[test feed] oracle fault: $100 swap via the untrusted official router",
+      "hash": "0xbd25b557c83dcad608e20b0b60e4e45905b402b5160cc8d0c69c4631bf3e05c4",
+      "status": "reverted",
+      "block": 68156594,
+      "gasUsed": 97686,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "12807667",
+      "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+      "to": "0x8b5bcc363dde2614281ad875bad385e0a785d3b9",
+      "contractAddress": null,
+      "feeWei": "586128807667"
+    },
+    {
+      "label": "restore test USD feed",
+      "hash": "0xd0ec8fafd4aa14e7c90cc8548f3724bc9655a162e6a9ca46cb8e7c029735a320",
+      "status": "success",
+      "block": 68156604,
+      "gasUsed": 53767,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "7729296",
+      "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+      "to": "0xf75bedd8da53f5792e0e8413a175cc6aa97f9557",
+      "contractAddress": null,
+      "feeWei": "322609729296"
+    },
+    {
+      "label": "test feed: setAnswer(-1)",
+      "hash": "0xedd020a899111e2d007dabbbe4498b0a71bc34ec1f85884818d42f3aa8a20951",
+      "status": "success",
+      "block": 68156614,
+      "gasUsed": 37003,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "7729296",
+      "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+      "to": "0xf75bedd8da53f5792e0e8413a175cc6aa97f9557",
+      "contractAddress": null,
+      "feeWei": "222025729296"
+    },
+    {
+      "label": "[test feed] INVALID price: negative: $100 swap, NO signature",
+      "hash": "0xa9ffbe338835a6a77e474111dc7c14a71c1200267a9bbb8ea450c397fed039b4",
+      "status": "success",
+      "block": 68156640,
+      "gasUsed": 1479733,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "189769940",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "8878587769940"
+    },
+    {
+      "label": "restore test USD feed",
+      "hash": "0xd45ea1aa67d85f3787081b4b1005d02ee452eb14439676950b6425e06a9590c2",
+      "status": "success",
+      "block": 68156663,
+      "gasUsed": 36667,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "7729296",
+      "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+      "to": "0xf75bedd8da53f5792e0e8413a175cc6aa97f9557",
+      "contractAddress": null,
+      "feeWei": "220009729296"
+    },
+    {
+      "label": "test feed: setFailing(true)",
+      "hash": "0x0b1225ccfb920bc1f42b7298642cf4377f297c51178a3952325bac7b62a280d1",
+      "status": "success",
+      "block": 68156673,
+      "gasUsed": 26425,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "7729296",
+      "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+      "to": "0xf75bedd8da53f5792e0e8413a175cc6aa97f9557",
+      "contractAddress": null,
+      "feeWei": "158557729296"
+    },
+    {
+      "label": "[test feed] UNAVAILABLE oracle (latestRoundData reverts): $100 swap, NO signature",
+      "hash": "0x09ece7a8bf8fd1c7217c80f3c7bf3d407cad7aaa351908bf6d0386a1d7e25c46",
+      "status": "success",
+      "block": 68156699,
+      "gasUsed": 1477045,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "181445263",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "8862451445263"
+    },
+    {
+      "label": "[test feed] UNAVAILABLE oracle (latestRoundData reverts): $100 swap WITH trade signature",
+      "hash": "0x7d878e8817ad279b591b2bd8a473985fb34dcdea71d7409ab32ab9c075062b33",
+      "status": "success",
+      "block": 68156737,
+      "gasUsed": 2939108,
+      "effectiveGasPrice": "6000392",
+      "l1Fee": "335533777",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "17636135664113"
+    },
+    {
+      "label": "restore test USD feed",
+      "hash": "0x73124a7f4a0a334a63a197cf0c5ffebebfc806aa84911700d768e9946a0db141",
+      "status": "success",
+      "block": 68156760,
+      "gasUsed": 33867,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "7103853",
+      "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+      "to": "0xf75bedd8da53f5792e0e8413a175cc6aa97f9557",
+      "contractAddress": null,
+      "feeWei": "203209103853"
+    },
+    {
+      "label": "fault pool: $100 swap after feed recovery",
+      "hash": "0xd00acb2f66e87b8dd5bde012bec3961444120aad36464114211c8dbb6bd957ab",
+      "status": "success",
+      "block": 68156786,
+      "gasUsed": 1496737,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "175008302",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "8980597008302"
+    },
+    {
+      "label": "Native transfer UserOperation sent through the public bundler (eth_sendUserOperation)",
+      "hash": "0xb29a1b519c5fd92fff0694832e462fbecd1ec068deeae85d7e6309087e510be2",
+      "status": "success",
+      "block": 68156828,
+      "gasUsed": 1383697,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "159387430",
+      "from": "0x4337ee1378d86aef8f8572275df3af8f9425dcb7",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "8302341387430"
+    },
+    {
+      "label": "Uniswap v4 swap ($100, approve + swap batch) through the public bundler",
+      "hash": "0x54904caffbe614808ca79726b45934edd98c905ea7be1ec6a913587a407324ff",
+      "status": "success",
+      "block": 68156867,
+      "gasUsed": 1498274,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "169657199",
+      "from": "0x433790f306ead870d93e88ccab16998c75cf8c7d",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "8989813657199"
+    },
+    {
+      "label": "transfer 5 real USDC to the wallet",
+      "hash": "0x64924f2945d80582d0871cf851e12ca97df5233b0a91e898d6ba1faecf71c2d9",
+      "status": "success",
+      "block": 68158323,
+      "gasUsed": 62159,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "6639856",
+      "from": "0xb585f8e096e17dfb1f0b20fa0f9ec9da4b2646a3",
+      "to": "0x036cbd53842c5426634e7929541ec2318f3dcf7e",
+      "contractAddress": null,
+      "feeWei": "372960639856"
+    },
+    {
+      "label": "REAL assets: exact-input swap 2 USDC -> WETH",
+      "hash": "0xf792d58bbb2ebd50a4a4c792e715c707621a4d842e700f390f8c5d0840f7e660",
+      "status": "success",
+      "block": 68158347,
+      "gasUsed": 1547882,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "162355472",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "9287454355472"
+    },
+    {
+      "label": "REAL assets: exact-OUTPUT swap 0.0005 WETH out",
+      "hash": "0x87f1b59ce38aa5bcddf6bfff5dcda8f625e1fa3b6fbf2574984cbb60ce4998ee",
+      "status": "success",
+      "block": 68158380,
+      "gasUsed": 1531337,
+      "effectiveGasPrice": "6000000",
+      "l1Fee": "161855591",
+      "from": "0x560705380a176509dd5b10c355e52f6cc6be9e02",
+      "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "contractAddress": null,
+      "feeWei": "9188183855591"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "clanker-0134987-signer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Independent ML-DSA-44 (FIPS 204) signer for the QuantumGuard Uniswap v4 hook. Runs locally; never sends keys anywhere.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@noble/hashes": "2.4.0",
+    "@noble/post-quantum": "0.7.1"
+  }
+}

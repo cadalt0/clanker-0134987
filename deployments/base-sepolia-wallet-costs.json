@@ -1,0 +1,14 @@
+{
+  "network": "Base Sepolia (84532)",
+  "deploymentTxCount": 26,
+  "deploymentGasUsed": 20204673,
+  "deploymentEthWei": 121233127788011,
+  "testTxCount": 75,
+  "testGasUsed": 97423003,
+  "testEthWei": 584558358428309,
+  "totalTxCount": 101,
+  "totalGasUsed": 117627676,
+  "totalEthWei": 705791486216320,
+  "bundlerSentTxCount": 2,
+  "bundlerSentGasUsed": 2881971
+}
