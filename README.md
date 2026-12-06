@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **🧪 Test details, with a BaseScan link for every on-chain step: [TESTDETAILS.md](TESTDETAILS.md)**
+
 <p align="center"><img src="assets/icon.svg" width="72" height="72" alt="clanker-0134987 logo"></p>
 
 # clanker-0134987 — QuantumGuard

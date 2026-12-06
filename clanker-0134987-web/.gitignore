@@ -10,3 +10,5 @@ next-env.d.ts
 # never commit key material (backups are encrypted, but still keep them out of the repo)
 *.encrypted.json
 *mldsa*.json
+.vercel
+.env*

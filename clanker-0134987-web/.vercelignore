@@ -1,0 +1,11 @@
+node_modules
+.next
+test
+test-results
+playwright-report
+playwright.config.ts
+vitest.config.ts
+docs/screenshots
+*.encrypted.json
+.env
+.env.local
