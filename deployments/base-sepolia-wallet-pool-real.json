@@ -1,0 +1,18 @@
+{
+  "chainId": 84532,
+  "currency0": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+  "currency1": "0x4200000000000000000000000000000000000006",
+  "ethFeed": "0x4aDC67696bA383F43DD60A9e78F2C97Fbbfc7cb1",
+  "hook": "0xa97b5E87fD8674FFBC36b69A8a8652A505a9A040",
+  "initialTick": 203796,
+  "kind": "real",
+  "oracleKind": "CHAINLINK",
+  "pkBlobCodehash": "0xc93e13066be88df713d6fb4b3375043c216d4545cabbabbca2b73007cbb3d2c4",
+  "poolId": "0xf884937842287dbe4a2b20f25e2d994ef3707d4e3b5b8a96c60bb55d3601b308",
+  "publicKeyHash": "0xac9bd3166b0e99180e705c20b1f33e4fdd354d060e8fcf103f7a381aee734948",
+  "realTokens": true,
+  "staleEth": 3600,
+  "staleUsd": 90000,
+  "usdFeed": "0xd30e2101a97dcbAeBCBC04F14C3f624E67A35165",
+  "valuer": "0xA702eA1F91ac32bcC69F0e61F0282E2f3d2a722F"
+}

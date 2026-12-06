@@ -1,0 +1,17 @@
+{
+  "chainId": 84532,
+  "currency0": "0x6d3956F387320856b2652433CeA18f14F71A0f30",
+  "currency1": "0x793dB3A2903763E2067f0B5DcE3B0948A41668B5",
+  "ethFeed": "0x2274A2E815975f41cB17f5eb3C78dAf73a64e648",
+  "hook": "0xeb7cc683C9fBcc543d2B42Adcf021a7B4Ce3a040",
+  "initialTick": 203787,
+  "kind": "fault",
+  "oracleKind": "NOT_CHAINLINK_TEST_FIXTURE",
+  "pkBlobCodehash": "0xc93e13066be88df713d6fb4b3375043c216d4545cabbabbca2b73007cbb3d2c4",
+  "poolId": "0x51142cb7052400be4387cf1b8ab03175f892d720914bff1ee4b9eb772258bfd9",
+  "publicKeyHash": "0xac9bd3166b0e99180e705c20b1f33e4fdd354d060e8fcf103f7a381aee734948",
+  "staleEth": 3600,
+  "staleUsd": 90000,
+  "usdFeed": "0xF75Bedd8DA53f5792E0e8413a175cC6Aa97F9557",
+  "valuer": "0x05076d5f62B45be6120EDC493d36d2E34A336A2B"
+}

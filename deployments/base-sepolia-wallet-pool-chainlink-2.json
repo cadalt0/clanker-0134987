@@ -1,0 +1,21 @@
+{
+  "chainId": 84532,
+  "currency0": "0x6d3956F387320856b2652433CeA18f14F71A0f30",
+  "currency1": "0x793dB3A2903763E2067f0B5DcE3B0948A41668B5",
+  "ethFeed": "0x4aDC67696bA383F43DD60A9e78F2C97Fbbfc7cb1",
+  "hook": "0xB1e02acB93AED99cD91b31eDe899Ec44ce6FE040",
+  "initialTick": 202920,
+  "kind": "chainlink",
+  "oracleKind": "CHAINLINK",
+  "pkBlobCodehash": "0xc93e13066be88df713d6fb4b3375043c216d4545cabbabbca2b73007cbb3d2c4",
+  "poolId": "0xf7ef7c637d6e1a5c4a1300447c17c4eefc9423b57446390fe6f924a28ddb9b4a",
+  "publicKeyHash": "0xac9bd3166b0e99180e705c20b1f33e4fdd354d060e8fcf103f7a381aee734948",
+  "realTokens": false,
+  "staleEth": 3600,
+  "staleUsd": 90000,
+  "usdFeed": "0xd30e2101a97dcbAeBCBC04F14C3f624E67A35165",
+  "valuer": "0xDc141F73cd50750aac2369f2D9A0e8BD1d806CE5",
+  "deployBlock": 68220520,
+  "hookDeploymentTx": "0x5a612aab3c6426c607b83ef5b29274144bfde27aed11ea8350fd6a013d57b8f0",
+  "note": "Second chainlink-valued pool on the same qUSD/qETH mock tokens, created with scripts/DeployGuardPoolBaseSepolia.s.sol (POOL_KIND=chainlink, unmodified). Reuses the existing ML-DSA admin key blob as fee operator."
+}
