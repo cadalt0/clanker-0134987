@@ -1,0 +1,23 @@
+# Foundry
+out/
+cache/
+broadcast/*/31337/
+artifacts/verifier/
+artifacts/entrypoint/
+artifacts/cache/
+
+# Node
+signer/node_modules/
+testnet/node_modules/
+
+# Secrets — never commit keys
+.env
+.env.*
+!.env.example
+keys/
+*.key
+*.seed
+
+# Local scratch
+deployments/local*
+broadcast-fork/

@@ -1,0 +1,39 @@
+# clanker-0134987 — QuantumGuard: ML-DSA-44 authorised dynamic fees for Uniswap v4.
+#
+# Compiler settings mirror the official Uniswap v4-core repository (lib/v4-core/foundry.toml):
+# solc 0.8.26, via-IR, cancun. PoolManager is pinned to `pragma solidity 0.8.26`, so everything
+# compiled in this project (hook, tests, the official PoolManager/test routers used locally) uses
+# that exact compiler.
+#
+# The ML-DSA verifier is NOT compiled here. It is built separately with its own upstream
+# configuration (solc 0.8.30, via-IR, 10000 runs) by script/build-verifier.sh so that the deployed
+# bytecode is exactly the artifact Fireblocks tested and measured. We only import its interface.
+
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+test = "test"
+script = "script"
+solc_version = "0.8.26"
+evm_version = "cancun"
+via_ir = true
+optimizer = true
+optimizer_runs = 44444444
+bytecode_hash = "none"
+# ffi is required: tests call the independent ML-DSA signer (signer/, Node) and the upstream
+# blob preparer (lib/evm-ml-dsa-verifier/prepare/prepare.py, Python stdlib only).
+ffi = true
+fs_permissions = [
+    { access = "read", path = "./artifacts" },
+    { access = "read", path = "./lib/evm-ml-dsa-verifier/helpers" },
+    { access = "read", path = "./test/fixtures" },
+    { access = "read-write", path = "./deployments" },
+]
+gas_limit = "18446744073709551615"
+
+[profile.default.fuzz]
+runs = 256
+
+[fmt]
+line_length = 120

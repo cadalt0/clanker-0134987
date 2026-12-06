@@ -1,0 +1,17 @@
+{
+  "chainId": "84532",
+  "hook": "0xEd6bD3AafBB85aa90DEa350d1fc85fAc9A56e000",
+  "feeUpdate": {
+    "tx": "0x219ac8bd1e97e8306393ad383e403de7ce100b72ba086e7b31f4962207103277",
+    "gasUsed": 1411338,
+    "fromFee": 3000,
+    "toFee": 3500
+  },
+  "rejected": {
+    "replay": "InvalidNonce 0xd1482831e0b38920076bcaf784b6bb7565ccc9b8a956789cf1cda3a022203bf7 status=false",
+    "tamperedSignature": "InvalidSignature 0x0884524672980cc0cf075903c114d0a8ad2df37538331ddba22521a227920b63 status=false",
+    "modifiedFee": "InvalidSignature 0x47d1aeaa5adf5760944207a384802320768903298fd02242693c7c5239b62fbc status=false",
+    "ecdsaOnly": "InvalidSignature 0xc4e692c853e8e8c9db7a75b4b5c8186ccf75ab263b8ea2fa67319262606b5d96 status=false",
+    "stepTooLarge": "FeeStepTooLarge"
+  }
+}

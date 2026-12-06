@@ -1,0 +1,8 @@
+@uniswap/v4-core/=lib/v4-core/
+@uniswap/v4-hooks-public/=lib/v4-hooks-public/src/
+solmate/=lib/v4-core/lib/solmate/
+forge-std/=lib/forge-std/src/
+evm-ml-dsa-verifier/=lib/evm-ml-dsa-verifier/
+@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/
+account-abstraction/=lib/account-abstraction/contracts/
+@chainlink/contracts/=lib/chainlink-brownie-contracts/contracts/
