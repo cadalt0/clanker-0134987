@@ -1,0 +1,57 @@
+{
+  "name": "clanker-0134987-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "clanker-0134987 web app: Uniswap v4 pools protected by ML-DSA-44 (FIPS 204) authorization, and ML-DSA-44 ERC-4337 smart wallets. Base Sepolia only.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "lint": "tsc --noEmit",
+    "gen:config": "node scripts/gen-config.mjs",
+    "test": "vitest run test/unit",
+    "test:crypto": "vitest run test/unit",
+    "test:integration": "vitest run test/integration --no-file-parallelism",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@noble/hashes": "2.4.0",
+    "@noble/post-quantum": "0.7.1",
+    "@radix-ui/react-dialog": "^1.1.15",
+    "@radix-ui/react-dropdown-menu": "^2.1.16",
+    "@radix-ui/react-slot": "^1.2.3",
+    "@radix-ui/react-tabs": "^1.1.13",
+    "@radix-ui/react-tooltip": "^1.2.8",
+    "@rainbow-me/rainbowkit": "2.2.11",
+    "@tanstack/react-query": "5.108.6",
+    "@uniswap/sdk-core": "^7.22.0",
+    "@uniswap/v4-sdk": "^2.4.7",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "framer-motion": "15.0.1",
+    "lucide-react": "1.88.0",
+    "next": "16.5.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "recharts": "3.11.3",
+    "sonner": "2.0.8",
+    "tailwind-merge": "^3.3.1",
+    "viem": "2.58.10",
+    "wagmi": "2.19.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tailwindcss": "4.3.5",
+    "typescript": "^5.9",
+    "vitest": "5.1.2"
+  },
+  "type": "module"
+}

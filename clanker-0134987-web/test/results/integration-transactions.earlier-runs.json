@@ -1,0 +1,243 @@
+{
+  "network": "Base Sepolia (84532)",
+  "transactions": [
+    {
+      "label": "deploy pk blob via CREATE2 deployer",
+      "hash": "0xdcfd82226f23c104bcd3868565bf31effae40ace18ebb6e3b03e31294cf098c1",
+      "at": "2026-12-06T12:21:16.946Z",
+      "status": "success",
+      "gasUsed": "4443441",
+      "from": "0xb585f8e096e17dFB1f0B20FA0F9eC9Da4b2646A3",
+      "kind": "EOA transaction (pays gas only)"
+    },
+    {
+      "label": "factory.createAccount",
+      "hash": "0xe981bc17d2d0fca0764805ddc089a5c1d4d56e8bf8d2cff2058e157e3201b9bb",
+      "at": "2026-12-06T12:21:18.306Z",
+      "status": "success",
+      "gasUsed": "2144225",
+      "from": "0xb585f8e096e17dFB1f0B20FA0F9eC9Da4b2646A3",
+      "kind": "EOA transaction (pays gas only)"
+    },
+    {
+      "label": "fund smart wallet 0.004 ETH",
+      "hash": "0x3425e0cf96f129ab1f6ace4c5f732b3272dca0c44e446806877ae64327b76219",
+      "at": "2026-12-06T12:21:22.884Z",
+      "status": "success",
+      "gasUsed": "21067",
+      "from": "0xb585f8e096e17dFB1f0B20FA0F9eC9Da4b2646A3",
+      "kind": "EOA transaction (pays gas only)"
+    },
+    {
+      "label": "UserOp: mint mock qUSD/qETH (executeBatch)",
+      "hash": "0xc8494deaeaf3b7d8a3ed4a2cc9f9cf137937165d4033c923a593ab98ad2e65ce",
+      "at": "2026-12-06T12:21:31.619Z",
+      "userOpHash": "0xd37d9764ce22ab3d9dfea54d4aa553fe68e8c3ffd44944c3fce917a644d47e49",
+      "success": true,
+      "actualGasUsed": "1512734",
+      "kind": "ML-DSA-44 UserOperation via Pimlico bundler",
+      "revertReason": null
+    },
+    {
+      "label": "UserOp: send 0.00001 ETH",
+      "hash": "0xd4bc2e7a430e31e7e65b9ff9fff8dd9852a78ecac23315cff01836d82616635a",
+      "at": "2026-12-06T12:21:37.659Z",
+      "userOpHash": "0x54612352ee95e237f3e6887738a4b751bd5398c7d3fffa70f870deaade5ee119",
+      "success": true,
+      "actualGasUsed": "1417877",
+      "kind": "ML-DSA-44 UserOperation via Pimlico bundler",
+      "revertReason": null
+    },
+    {
+      "label": "UserOp: transfer 5 qUSD + approve 7 qUSD",
+      "hash": "0xef3c9eebd46f1071ec5331367f643ebc7b975dc88807c45b553d7ca5df617e1d",
+      "at": "2026-12-06T12:21:43.291Z",
+      "userOpHash": "0x4bc65b1783d03d8715bd700be2195567198467fb7a76df948cd09b6cc649df7f",
+      "success": true,
+      "actualGasUsed": "1453764",
+      "kind": "ML-DSA-44 UserOperation via Pimlico bundler",
+      "revertReason": null
+    },
+    {
+      "label": "EOA relays ML-DSA-signed updateFee 3500 -> 4000",
+      "hash": "0x1ce297bff10c6530c7dc4980236bef0805b391698d85d3f5723ac657cf710f4b",
+      "at": "2026-12-06T12:22:09.506Z",
+      "status": "success",
+      "gasUsed": "1393794",
+      "from": "0xb585f8e096e17dFB1f0B20FA0F9eC9Da4b2646A3",
+      "kind": "EOA transaction (pays gas only)"
+    },
+    {
+      "label": "deploy pk blob via CREATE2 deployer",
+      "hash": "0x6c764ebe3075552f963515194b82a2d81a49f3aa54ea00df61c1d9e79dacec9e",
+      "at": "2026-12-06T12:22:47.324Z",
+      "status": "success",
+      "gasUsed": "4443717",
+      "from": "0xb585f8e096e17dFB1f0B20FA0F9eC9Da4b2646A3",
+      "kind": "EOA transaction (pays gas only)"
+    },
+    {
+      "label": "factory.createAccount",
+      "hash": "0x50c8e05d750d561567f5b93ada221c821d13ca5fb0397c17fb13f1a17c3478c7",
+      "at": "2026-12-06T12:22:48.931Z",
+      "status": "success",
+      "gasUsed": "2143729",
+      "from": "0xb585f8e096e17dFB1f0B20FA0F9eC9Da4b2646A3",
+      "kind": "EOA transaction (pays gas only)"
+    },
+    {
+      "label": "fund smart wallet 0.004 ETH",
+      "hash": "0xe23a80c670a95f1adc6b6759cc53b89dfd42b50f59c12eb6f916157bd1facc4e",
+      "at": "2026-12-06T12:22:54.050Z",
+      "status": "success",
+      "gasUsed": "21067",
+      "from": "0xb585f8e096e17dFB1f0B20FA0F9eC9Da4b2646A3",
+      "kind": "EOA transaction (pays gas only)"
+    },
+    {
+      "label": "UserOp: mint mock qUSD/qETH (executeBatch)",
+      "hash": "0x056c48848f4d66bd684a9d36cd26498bfcd615fb6af9201eb5a349a1b715d292",
+      "at": "2026-12-06T12:23:03.268Z",
+      "userOpHash": "0x6088e1e6593fd345595b14bdb33f7f84b2885d1d9b49cda1ae8dbefd7fc7b81b",
+      "success": true,
+      "actualGasUsed": "1511763",
+      "kind": "ML-DSA-44 UserOperation via Pimlico bundler",
+      "revertReason": null
+    },
+    {
+      "label": "UserOp: send 0.00001 ETH",
+      "hash": "0x42213478102291fb0253ce769c5afa33b1be7412c1e86a8dd8e43664de667461",
+      "at": "2026-12-06T12:23:08.914Z",
+      "userOpHash": "0xdcb50703bbaa46ba9ebd5a0f7c51e7825e27877cf507c6487cfcd53da61cee93",
+      "success": true,
+      "actualGasUsed": "1415770",
+      "kind": "ML-DSA-44 UserOperation via Pimlico bundler",
+      "revertReason": null
+    },
+    {
+      "label": "UserOp: transfer 5 qUSD + approve 7 qUSD",
+      "hash": "0x67a9f89042677e4406b5b108f587fbf2b30b2f9fb6ef585702afc8eb37a715f8",
+      "at": "2026-12-06T12:23:14.429Z",
+      "userOpHash": "0x29b60d1ee92d96e49fcb02be5be03c00983cbb2110125cd82387a16975cd2523",
+      "success": true,
+      "actualGasUsed": "1453346",
+      "kind": "ML-DSA-44 UserOperation via Pimlico bundler",
+      "revertReason": null
+    },
+    {
+      "label": "EOA relays ML-DSA-signed updateFee 4000 -> 4500",
+      "hash": "0xdf7f4dfaaf1fad6e985d0a20805905a712204c66bf0b5502bedb5e7594bade4d",
+      "at": "2026-12-06T12:23:45.204Z",
+      "status": "success",
+      "gasUsed": "1393990",
+      "from": "0xb585f8e096e17dFB1f0B20FA0F9eC9Da4b2646A3",
+      "kind": "EOA transaction (pays gas only)"
+    },
+    {
+      "label": "deploy pk blob via CREATE2 deployer",
+      "hash": "0x57ccb95d5edac9728b361ee4000e374943aa7829081e08ec09cabd909c08cb2a",
+      "at": "2026-12-06T12:24:45.273Z",
+      "status": "success",
+      "gasUsed": "4443285",
+      "from": "0xb585f8e096e17dFB1f0B20FA0F9eC9Da4b2646A3",
+      "kind": "EOA transaction (pays gas only)"
+    },
+    {
+      "label": "factory.createAccount",
+      "hash": "0xa5304251d76e5c15f47451ca3a9cdacf5901a9307bd440a63f5a78bdff69985e",
+      "at": "2026-12-06T12:24:46.692Z",
+      "status": "success",
+      "gasUsed": "2145753",
+      "from": "0xb585f8e096e17dFB1f0B20FA0F9eC9Da4b2646A3",
+      "kind": "EOA transaction (pays gas only)"
+    },
+    {
+      "label": "fund smart wallet 0.004 ETH",
+      "hash": "0x3c7b6a4164ae5bfefcf7481045d465607d1761fe0e6e6f6efc8c20c0c993a7c9",
+      "at": "2026-12-06T12:24:50.664Z",
+      "status": "success",
+      "gasUsed": "21067",
+      "from": "0xb585f8e096e17dFB1f0B20FA0F9eC9Da4b2646A3",
+      "kind": "EOA transaction (pays gas only)"
+    },
+    {
+      "label": "UserOp: mint mock qUSD/qETH (executeBatch)",
+      "hash": "0xa48381b92019ae7f594c354903686a3f43402748c0c54515d39a8b84e3d0a40c",
+      "at": "2026-12-06T12:24:59.905Z",
+      "userOpHash": "0x6b69f7e4ab8168cc74e9ff4ebc70eb758cdaed072e636555ec1cae360d6390ca",
+      "success": true,
+      "actualGasUsed": "1512971",
+      "kind": "ML-DSA-44 UserOperation via Pimlico bundler",
+      "revertReason": null
+    },
+    {
+      "label": "UserOp: send 0.00001 ETH",
+      "hash": "0xbe210b7c191f7c97195515d676428d386da28902024349f886fbd82450e90429",
+      "at": "2026-12-06T12:25:05.841Z",
+      "userOpHash": "0x1d488c7fe086105e1e18441e292daec95299ccb91222d132397d66eb35ed5661",
+      "success": true,
+      "actualGasUsed": "1417724",
+      "kind": "ML-DSA-44 UserOperation via Pimlico bundler",
+      "revertReason": null
+    },
+    {
+      "label": "UserOp: transfer 5 qUSD + approve 7 qUSD",
+      "hash": "0xd95080857079e782ae4a0d1c8b0cebb9be146de575d42a5a7e9b17bfc9f85a97",
+      "at": "2026-12-06T12:25:11.467Z",
+      "userOpHash": "0x961265ec03f08814cbee017b36c7e22d2bad344afeb789b771438e1f9fb97259",
+      "success": true,
+      "actualGasUsed": "1455010",
+      "kind": "ML-DSA-44 UserOperation via Pimlico bundler",
+      "revertReason": null
+    },
+    {
+      "label": "UserOp: small swap 100 qUSD -> qETH",
+      "hash": "0x4d7ac2a3e358cf25eb441a2d10ab9aa671d76c269468ff077e4e7001fdc3a8d1",
+      "at": "2026-12-06T12:26:35.634Z",
+      "userOpHash": "0x3090a0835ee3577442909e54b75e444179819de550ee39736a17dd09fadc634f",
+      "success": true,
+      "actualGasUsed": "1560900",
+      "kind": "ML-DSA-44 UserOperation via Pimlico bundler",
+      "revertReason": null
+    },
+    {
+      "label": "UserOp: LARGE swap 15,000 qUSD -> qETH with ML-DSA trade authorization",
+      "hash": "0xb6cb523603811e2162d1579de8037358226e5a8549e70d3daffa3872f67100b0",
+      "at": "2026-12-06T12:26:46.657Z",
+      "userOpHash": "0x0678d3e56bd6a0a4c4074ca0dae6e6696cdfb4f8b32f685e6e204fe79a2ae3e8",
+      "success": true,
+      "actualGasUsed": "3111313",
+      "kind": "ML-DSA-44 UserOperation via Pimlico bundler",
+      "revertReason": null
+    },
+    {
+      "label": "UserOp: PositionManager mint full-range position",
+      "hash": "0xa3668757abae3205b33e781068674b4227047a1f57f2b8a8979cad6ffea3de83",
+      "at": "2026-12-06T12:26:57.011Z",
+      "userOpHash": "0x9d5c29d067f4acc3f99d6ee549a4a46f8572e180082229548bb97c8d04e62322",
+      "success": true,
+      "actualGasUsed": "1846503",
+      "kind": "ML-DSA-44 UserOperation via Pimlico bundler",
+      "revertReason": null
+    },
+    {
+      "label": "UserOp: PositionManager decrease + burn position",
+      "hash": "0xf73488cbc0716f4a5206d6c1756295e10beb44a9859062bf92ca09ddb2a7d1c3",
+      "at": "2026-12-06T12:27:04.125Z",
+      "userOpHash": "0x73b0947f4797cd5cde96ef27a058a909dd1d898fb5644fcaa0f6a5c7d5272751",
+      "success": true,
+      "actualGasUsed": "1555123",
+      "kind": "ML-DSA-44 UserOperation via Pimlico bundler",
+      "revertReason": null
+    },
+    {
+      "label": "EOA relays ML-DSA-signed updateFee 4500 -> 4000",
+      "hash": "0x217209709909e4f2a566e9e25a2cfe42e3b2c12945fc122a396b2b9aa28eb2b2",
+      "at": "2026-12-06T12:27:09.951Z",
+      "status": "success",
+      "gasUsed": "1395736",
+      "from": "0xb585f8e096e17dFB1f0B20FA0F9eC9Da4b2646A3",
+      "kind": "EOA transaction (pays gas only)"
+    }
+  ]
+}
